@@ -1,0 +1,56 @@
+feature,label,family,mean_abs_shap
+last_auto_renew,Auto-renew on last payment,Auto-renew off,0.4301545
+last_payment_method,Payment method,Payment method,0.30640677
+days_since_last_active,Days since last listened,Listening dropped,0.15206261
+tenure_days,Days since first payment,New subscriber,0.12534373
+last_list_price_inr,List price (Rs),Price,0.123584256
+last_is_cancel,Last action was a cancellation,Recently cancelled,0.09794405
+tx_count_total,Payments (all time),Thin payment history,0.08335036
+last_paid_inr,Amount last paid (Rs),Price,0.082499325
+days_to_last_expiry,Days to plan expiry,Plan timing,0.07148481
+days_since_registration,Days since registration,New subscriber,0.0707511
+auto_renew_share,Share of payments on auto-renew,Auto-renew off,0.06500011
+tx_count_6m,Payments (6 months),Thin payment history,0.063070774
+active_days_1m,Active days last month,Listening dropped,0.05877626
+avg_paid_inr,Average paid (Rs),Price,0.05742448
+days_to_max_expiry,Days to latest expiry,Plan timing,0.05092291
+tx_count_12m,Payments (12 months),Thin payment history,0.043406148
+age,Age,Profile,0.040871363
+songs_1m,Songs last month,Listening dropped,0.040364686
+hours_trend,Hours vs prior 3 months,Listening dropped,0.039670758
+days_since_last_tx,Days since last payment,Thin payment history,0.039259825
+unique_songs_1m,Unique songs last month,Listening dropped,0.029593524
+payment_group,Payment method group,Payment method,0.029493041
+unique_songs_3m,Unique songs (3 months),Listening dropped,0.02551884
+hours_1m,Hours last month,Listening dropped,0.024469761
+active_days_3m,Active days (3 months),Listening dropped,0.023141135
+songs_3m,Songs (3 months),Listening dropped,0.022015179
+city,City,Profile,0.020220514
+renewals_after_gap,Returns after a lapse,Thin payment history,0.017904678
+completion_1m,Completion rate last month,Listening quality,0.017639844
+active_days_trend,Active-day trend,Listening dropped,0.017355196
+songs_6m,Songs (6 months),Listening dropped,0.0172901
+skip_share_3m,Skip share (3 months),Listening quality,0.016811574
+unique_songs_6m,Unique songs (6 months),Listening dropped,0.01660943
+price_changes,Price changes,Price,0.015677625
+active_days_6m,Active days (6 months),Listening dropped,0.014495314
+completion_6m,Completion rate (6 months),Listening quality,0.014244574
+completion_3m,Completion rate (3 months),Listening quality,0.013719306
+hours_6m,Hours (6 months),Listening dropped,0.013071902
+registered_via,Sign-up channel,Profile,0.011695802
+active_months_6m,Active months (of 6),Listening dropped,0.011686874
+hours_3m,Hours (3 months),Listening dropped,0.01138191
+skip_share_1m,Skip share last month,Listening quality,0.011323323
+cancel_count_6m,Cancellations (6 months),Recently cancelled,0.009595456
+cancel_count_12m,Cancellations (12 months),Recently cancelled,0.009526211
+skip_share_6m,Skip share (6 months),Listening quality,0.009094813
+cancel_count_total,Cancellations (all time),Recently cancelled,0.007673172
+gender,Gender,Profile,0.0040720995
+distinct_plan_lengths,Plan lengths tried,Thin payment history,0.00353397
+last_plan_days,Plan length (days),Plan timing,0.003530008
+missing_member,Not in member table,Profile,0.0016117686
+distinct_payment_methods,Payment methods used,Payment method,0.0013817084
+last_discount_inr,Discount (Rs),Price,0.00046753229
+last_discount,On a discount,Price,0.00042286076
+no_logs_6m,No listening in 6 months,Listening dropped,0.0
+no_tx_history,No payment history,Thin payment history,0.0

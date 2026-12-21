@@ -1,0 +1,13 @@
+{
+  "pi_train": 0.06392287077349786,
+  "pi_new_demo": 0.08994191315811156,
+  "base_log_odds": -3.7974105316645583,
+  "k": 5,
+  "personas": [
+    "Manual renewers (auto-renew off)",
+    "Auto-renewers on risky payment/price",
+    "Recent cancellers",
+    "Manual renewers, irregular expiry dates",
+    "1-year-mark auto-renewers, barely listening"
+  ]
+}
