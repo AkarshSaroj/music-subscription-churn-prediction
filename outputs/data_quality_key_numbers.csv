@@ -1,0 +1,8 @@
+metric,value
+"Churn rate, Feb 2017 (train)",6.39%
+"Churn rate, Mar 2017 (test)",8.99%
+"Auto-renew share, all transactions",84.8%
+"Auto-renew share, last tx before label month (train)",88.7%
+"Auto-renew share, last tx before label month (test)",88.2%
+Typical 30-day plan price (mode),NT$149 = Rs119
+Median 30-day plan price,NT$149 = Rs119

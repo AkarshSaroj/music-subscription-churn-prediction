@@ -1,0 +1,16 @@
+-> members ...
+   done in 2.1s
+-> transactions (v1 + v2, exact duplicates removed) ...
+   22,978,755 rows in, 3,339 exact duplicates removed, 22,975,416 kept
+   done in 17.9s
+-> user_logs (v1 + v2 -> Parquet partitioned by month; the slow one) ...
+   done in 242.9s
+-> labels ...
+   done in 0.5s
+-> views in kkbox.duckdb ...
+   members            6,769,473 rows
+   transactions      22,975,416 rows
+   user_logs        410,502,905 rows
+   labels             1,963,891 rows
+   done in 0.1s
+Total time 263.7s

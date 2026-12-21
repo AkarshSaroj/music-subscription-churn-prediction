@@ -1,0 +1,22 @@
+area,issue,count,handling
+transactions,Exact duplicate rows (all columns identical),3339,Removed in build (one copy kept)
+members,"Age (bd) is 0, negative or outside 10-80",4550558,bd_clean = NULL; keep a 'age missing' flag
+members,Gender missing,4429505,Keep as its own category 'unknown'
+members,Labelled users registered on/after their label month start,2032,Keep; tenure feature clipped at 0
+labels,Labelled users with no row in members,225763,Keep; member features NULL + flag
+transactions,membership_expire_date earlier than transaction_date,158503,Keep (often cancellations); never use expire date alone to infer renewal
+transactions,plan_list_price = 0,1516937,"Treat as free/promo; flag, exclude from price stats"
+transactions,actual_amount_paid > plan_list_price,859683,"Nearly all have list price 0: treat list price 0 as missing, use actual_amount_paid"
+transactions,membership_expire_date before 2015 (e.g. 1970-01-01) or after 2020,12688,Set to NULL in features (impossible dates)
+transactions,payment_plan_days = 0,872339,"Keep; plan length unknown, flag"
+transactions,Several transactions for one user on one day,613078,"Keep all; features aggregate per user (count, last, max)"
+user_logs,total_secs negative (rows),61493,Clipped to 0 per row
+user_logs,"total_secs above 86,400 in one row",147193,"Clipped to 86,400 per row"
+user_logs,"User-days whose total is above 86,400 secs",0,"Clipped to 86,400 per day"
+user_logs,Several log rows for one user-day,0,Summed to one row per user-day
+user_logs,Same user-day in both v1 and v2,0,Keep v2 row only
+user_logs,num_unq larger than total songs (rows),0,"Keep; num_unq used only as a ratio, capped at 1"
+leakage,train: labelled users with transactions on/after label month start,960310,Cut every feature at label month start (transaction_date < label_month)
+leakage,train: labelled users with logs on/after label month start,785499,Use logs only from months before the label month
+leakage,test: labelled users with transactions on/after label month start,926306,Cut every feature at label month start (transaction_date < label_month)
+leakage,test: labelled users with logs on/after label month start,754551,Use logs only from months before the label month
