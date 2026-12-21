@@ -6,7 +6,12 @@ currency:
 
 economics:
   gross_margin: 0.30
-  saved_sub_value_inr: 714    # PLACEHOLDER: value of one saved subscriber (to be refined)
+  saved_sub_value_inr: 2007   # revenue from one subscriber kept at a renewal point: 24-month RMST from month 2 (16.2 months, step 5 survival) x ARPPU Rs 124 (Feb 2017)
+  saved_sub_value_sensitivity_inr:   # 12 / 24 / 36-month horizons
+    low: 1185
+    base: 2007
+    high: 2615
+  saved_sub_value_margin_inr: 602   # base x gross_margin
   crm_budget_inr: 500000
 
 offers:                       # cost per targeted user, INR
