@@ -1,0 +1,4 @@
+target,value,pass
+Top-decile capture >= 50%,60.5%,True
+PR-AUC >= 20% better than rule (a),0.600 vs 0.272 (+121%),True
+Calibration within 2 pts in every decile (calibrated model),largest gap 8.7 pts (raw 9.4),False
