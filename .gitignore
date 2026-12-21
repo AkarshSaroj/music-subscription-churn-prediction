@@ -6,3 +6,5 @@ data/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+app/data/
+outputs/llm_cache/copilot*

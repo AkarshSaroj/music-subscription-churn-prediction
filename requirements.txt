@@ -20,3 +20,5 @@ google-genai==3.12.0
 python-dotenv==1.2.4
 py7zr==1.1.4
 tqdm==4.70.2
+tableauhyperapi==0.0.27579
+playwright==1.66.1

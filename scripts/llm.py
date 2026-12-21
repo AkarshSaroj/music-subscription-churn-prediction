@@ -1,4 +1,4 @@
-"""Small LLM wrapper so the copilot doesn't depend on one provider.
+"""Small LLM wrapper so the copilot doesn't depend on one provider (adapted from the M5 project).
 
 Today: Google Gemini (free tier), key read from GEMINI_API_KEY in the project's .env file.
 The key is never printed or logged. Other providers (Claude, a local Ollama model) can be added
@@ -51,6 +51,9 @@ class GeminiLLM:
         self._last_call = 0.0
         self.model = model or os.getenv("GEMINI_MODEL", "").strip() or self.pick_flash_model()
         self.fallbacks = [m for m in getattr(self, "_ranked", []) if m != self.model][:2]
+        lite = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite").strip()
+        if lite and lite != self.model:
+            self.fallbacks.append(lite)          # last resort: a Flash-Lite model has its own free-tier quota
 
     def list_models(self) -> list[str]:
         names = []
@@ -89,8 +92,8 @@ class GeminiLLM:
                 code = getattr(e, "code", None) or getattr(e, "status_code", None)
                 if code not in (429, 500, 502, 503, 504) or attempt == retries - 1:
                     raise RuntimeError(f"Gemini call failed ({code}): {type(e).__name__}") from None
-                if code in (500, 502, 503, 504) and attempt >= 1 and self.fallbacks:
-                    self.model = self.fallbacks.pop(0)          # model overloaded: try the next Flash model
+                if (code == 429 or (code in (500, 502, 503, 504) and attempt >= 1)) and self.fallbacks:
+                    self.model = self.fallbacks.pop(0)          # overloaded or out of quota: try the next model
                     print(f"  model busy ({code}); switching to {self.model}", flush=True)
                 time.sleep(min(60, 8 * 2 ** attempt))
         raise RuntimeError("Gemini call failed after retries")
