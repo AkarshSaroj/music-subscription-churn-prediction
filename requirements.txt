@@ -22,3 +22,4 @@ py7zr==1.1.4
 tqdm==4.70.2
 tableauhyperapi==0.0.27579
 playwright==1.66.1
+python-pptx==1.0.2
