@@ -1,0 +1,33 @@
+# Business assumptions for "Tarang Music" (fictional app; data is the real KKBox dataset).
+# Values come from the approved PRD. Placeholders are marked.
+
+currency:
+  inr_per_ntd: 0.8            # 149 NT$ plan -> Rs 119
+
+economics:
+  gross_margin: 0.30
+  saved_sub_value_inr: 714    # PLACEHOLDER: value of one saved subscriber (to be refined)
+  crm_budget_inr: 500000
+
+offers:                       # cost per targeted user, INR
+  A_30pct_off_next_month: 36
+  B_free_month: 119
+  C_nudge: 0.50
+
+offer_effect:
+  base: 0.15                  # share of would-be churners saved by an offer
+  sensitivity: [0.05, 0.15, 0.25]
+
+labels:
+  churn_definition: "no new paid plan within 30 days of membership expiry"
+  train:
+    file: train.csv
+    label_month: "2017-02"
+  test:
+    file: train_v2.csv
+    label_month: "2017-03"
+
+duckdb:
+  memory_limit: "8GB"
+  threads: 6
+  temp_directory: "data/tmp"
