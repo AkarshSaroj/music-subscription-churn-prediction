@@ -1,0 +1,17 @@
+split,activity_change,users,churn_rate
+train,1 no listening in 4 months,176802,0.0615
+train,2 new listener (none in prior 3 months),34982,0.1708
+train,3 stopped (none last month),39810,0.0702
+train,4 down >50%,113405,0.0722
+train,5 down 10-50%,196037,0.0556
+train,6 stable (within 10%),104212,0.0512
+train,7 up 10-50%,129944,0.0526
+train,8 up >50%,197739,0.0636
+test,1 no listening in 4 months,170335,0.0716
+test,2 new listener (none in prior 3 months),33559,0.1778
+test,3 stopped (none last month),44805,0.0844
+test,4 down >50%,157572,0.0963
+test,5 down 10-50%,231585,0.0881
+test,6 stable (within 10%),94705,0.086
+test,7 up 10-50%,99107,0.0848
+test,8 up >50%,139292,0.0952

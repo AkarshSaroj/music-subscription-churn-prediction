@@ -1,0 +1,3 @@
+split,label_month,labelled_users,label_churn_rate,found_as_candidates,share_found,agreement_where_found,our_churn_rate_same_users,label_churn_rate_not_found,our_candidates_total,our_churn_rate_all
+train,2017-02-01,992931,0.0639,856085,0.8622,0.9877,0.0333,0.1811,856144,0.0333
+test,2017-03-01,970960,0.0899,832239,0.8571,0.97,0.0402,0.3184,853904,0.0394

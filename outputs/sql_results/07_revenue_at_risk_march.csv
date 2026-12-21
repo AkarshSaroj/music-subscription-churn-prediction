@@ -1,0 +1,12 @@
+ranking,segment,users,churn_rate,lift,revenue_at_risk_inr,annualised_inr,share_of_total
+overall,all March-expiring users,970960,0.0899,1.0,9584869.0,115018433.0,1.0
+top 5 by revenue at risk,auto_renew: off,114274,0.4136,4.6,5467651.0,65611812.0,0.5704
+top 5 by revenue at risk,price_paid: Rs 119 (standard),419570,0.0868,0.96,4339595.0,52075140.0,0.4528
+top 5 by revenue at risk,registered_via: via 9,235689,0.1268,1.41,3391987.0,40703844.0,0.3539
+top 5 by revenue at risk,tenure: 24+ months,375042,0.0787,0.88,3358414.0,40300968.0,0.3504
+top 5 by revenue at risk,tenure: 12-23 months,317683,0.0986,1.1,3312281.0,39747372.0,0.3456
+top 5 by lift,plan_length: 180+ days,17749,0.8637,9.6,1520777.0,18249324.0,0.1587
+top 5 by lift,plan_length: 32-179 days,5907,0.7169,7.97,447447.0,5369364.0,0.0467
+top 5 by lift,last_tx_cancelled: yes,12913,0.6383,7.1,856314.0,10275768.0,0.0893
+top 5 by lift,auto_renew: off,114274,0.4136,4.6,5467651.0,65611812.0,0.5704
+top 5 by lift,payment_method: other,36352,0.4127,4.59,1510002.0,18120024.0,0.1575

@@ -8,6 +8,7 @@ Outputs (data/processed):
 
 Safe to re-run: every output is rebuilt from scratch. The .duckdb file holds only views,
 so the data is not stored twice.
+If the raw user_logs.csv has been removed, the existing user_logs Parquet is kept.
 
     .venv/bin/python scripts/01_build_duckdb.py
 """
@@ -18,6 +19,29 @@ import time
 from _common import DB_PATH, PROCESSED, connect, raw_file, timed
 
 ZSTD = "(FORMAT PARQUET, COMPRESSION ZSTD)"
+
+
+LOG_COLS = ("{'msno':'VARCHAR','date':'INTEGER','num_25':'INTEGER','num_50':'INTEGER','num_75':'INTEGER',"
+            "'num_985':'INTEGER','num_100':'INTEGER','num_unq':'INTEGER','total_secs':'DOUBLE'}")
+
+
+def build_user_logs(con, logs_dir):
+    """user_logs + user_logs_v2 -> Parquet partitioned by month. Needs the raw user_logs.csv."""
+    shutil.rmtree(logs_dir, ignore_errors=True)
+    con.execute(f"""
+        COPY (
+            SELECT msno,
+                   try_strptime(date::VARCHAR, '%Y%m%d')::DATE AS date,
+                   num_25, num_50, num_75, num_985, num_100, num_unq, total_secs,
+                   source,
+                   strftime(try_strptime(date::VARCHAR, '%Y%m%d'), '%Y-%m') AS month
+            FROM (
+                SELECT *, 'v1' AS source FROM read_csv('{raw_file("user_logs.csv")}', header=true, columns={LOG_COLS})
+                UNION ALL
+                SELECT *, 'v2' AS source FROM read_csv('{raw_file("user_logs_v2.csv")}', header=true, columns={LOG_COLS})
+            )
+        ) TO '{logs_dir}' (FORMAT PARQUET, COMPRESSION ZSTD, PARTITION_BY (month))
+    """)
 
 
 def main():
@@ -71,24 +95,15 @@ def main():
         print(f"   {total:,} rows in, {total - kept:,} exact duplicates removed, {kept:,} kept")
 
     logs_dir = PROCESSED / "user_logs"
-    shutil.rmtree(logs_dir, ignore_errors=True)
-    log_cols = ("{'msno':'VARCHAR','date':'INTEGER','num_25':'INTEGER','num_50':'INTEGER','num_75':'INTEGER',"
-                "'num_985':'INTEGER','num_100':'INTEGER','num_unq':'INTEGER','total_secs':'DOUBLE'}")
-    with timed("user_logs (v1 + v2 -> Parquet partitioned by month; the slow one)"):
-        con.execute(f"""
-            COPY (
-                SELECT msno,
-                       try_strptime(date::VARCHAR, '%Y%m%d')::DATE AS date,
-                       num_25, num_50, num_75, num_985, num_100, num_unq, total_secs,
-                       source,
-                       strftime(try_strptime(date::VARCHAR, '%Y%m%d'), '%Y-%m') AS month
-                FROM (
-                    SELECT *, 'v1' AS source FROM read_csv('{raw_file("user_logs.csv")}', header=true, columns={log_cols})
-                    UNION ALL
-                    SELECT *, 'v2' AS source FROM read_csv('{raw_file("user_logs_v2.csv")}', header=true, columns={log_cols})
-                )
-            ) TO '{logs_dir}' (FORMAT PARQUET, COMPRESSION ZSTD, PARTITION_BY (month))
-        """)
+    try:
+        raw_file("user_logs.csv")
+        with timed("user_logs (v1 + v2 -> Parquet partitioned by month; the slow one)"):
+            build_user_logs(con, logs_dir)
+    except FileNotFoundError:
+        if not any(logs_dir.glob("month=*/*.parquet")):
+            raise
+        print("-> user_logs: SKIPPED. Raw user_logs.csv is gone (moved to Trash to save 30 GB), "
+              "so the existing Parquet in data/processed/user_logs is kept as is.")
 
     with timed("labels"):
         con.execute(f"""
@@ -106,6 +121,8 @@ def main():
         con.execute(f"CREATE VIEW transactions AS SELECT * FROM '{PROCESSED / 'transactions.parquet'}'")
         con.execute(f"CREATE VIEW user_logs AS SELECT * FROM read_parquet('{logs_dir}/*/*.parquet', hive_partitioning=true)")
         con.execute(f"CREATE VIEW labels AS SELECT * FROM '{PROCESSED / 'labels.parquet'}'")
+        if (PROCESSED / "user_month_logs.parquet").exists():   # made by 02_user_month_logs.py
+            con.execute(f"CREATE VIEW user_month_logs AS SELECT * FROM '{PROCESSED / 'user_month_logs.parquet'}'")
         for t in ("members", "transactions", "user_logs", "labels"):
             n = con.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
             print(f"   {t:<14}{n:>14,} rows")

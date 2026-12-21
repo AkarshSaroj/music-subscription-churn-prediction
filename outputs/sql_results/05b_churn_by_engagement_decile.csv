@@ -1,0 +1,23 @@
+split,engagement_group,users,avg_hours,avg_active_days,churn_rate
+train,decile 01,77632,1.1,2.7,0.0683
+train,decile 02,77632,4.6,6.8,0.0766
+train,decile 03,77632,9.1,10.8,0.0715
+train,decile 04,77632,14.3,14.5,0.0683
+train,decile 05,77632,20.4,17.6,0.0652
+train,decile 06,77632,27.7,20.5,0.062
+train,decile 07,77632,36.9,22.9,0.0591
+train,decile 08,77632,49.6,24.9,0.058
+train,decile 09,77632,70.9,26.6,0.058
+train,decile 10,77631,150.5,27.9,0.0546
+train,no listening,216612,0.0,0.0,0.0631
+test,decile 01,75582,0.9,2.5,0.0836
+test,decile 02,75582,3.8,6.1,0.0935
+test,decile 03,75582,7.6,9.6,0.0951
+test,decile 04,75582,12.1,12.9,0.0972
+test,decile 05,75582,17.3,15.8,0.0953
+test,decile 06,75582,23.6,18.4,0.0942
+test,decile 07,75582,31.7,20.6,0.097
+test,decile 08,75582,43.0,22.5,0.0965
+test,decile 09,75582,62.5,24.0,0.096
+test,decile 10,75582,139.4,25.3,0.0956
+test,no listening,215140,0.0,0.0,0.0743

@@ -29,3 +29,13 @@ KKBox data comes from Kaggle (competition `kkbox-churn-prediction-challenge`; ru
 accepted first). Put the downloaded zip in `data/raw/`, then run:
 
     .venv/bin/python scripts/check_data.py
+
+## Raw user_logs.csv removed to save space
+After the Parquet copy was verified (392,106,543 v1 rows + 18,396,362 v2 rows), the raw
+`user_logs.csv` (30.5 GB) was moved to the macOS Trash (folder `kkbox-archives-2026-12-22`).
+`scripts/01_build_duckdb.py` now skips the user_logs step when that CSV is missing and keeps the
+existing Parquet in `data/processed/user_logs`. To rebuild user_logs from scratch, put the CSV back
+(or re-download it from Kaggle).
+
+## Product analytics SQL
+    .venv/bin/python scripts/04_run_sql.py          # runs sql/00..07, saves outputs/sql_results/*.csv (~30 s)
