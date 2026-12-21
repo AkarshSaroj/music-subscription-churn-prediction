@@ -1,0 +1,6 @@
+Persona,Users,Avg Probability,Churn Rate,Churners,Share Of All Churners,Revenue At Risk Rs Lakh,Expected Loss Rs Lakh,Main Reason,Offer
+Manual renewers (auto-renew off),111950,0.3811,0.3933,44027,0.5041,49.51,49.83,Auto-renew off,A: 30% off next month
+Auto-renewers on risky payment/price,125117,0.0753,0.0848,10608,0.1215,12.47,10.99,Payment method,C: nudge
+Recent cancellers,11388,0.7324,0.7199,8198,0.0939,8.53,8.65,Recently cancelled,B: free month
+"Manual renewers, irregular expiry dates",4846,0.955,0.9534,4620,0.0529,5.16,5.19,Auto-renew off,B: free month
+"1-year-mark auto-renewers, barely listening",37987,0.0915,0.0835,3173,0.0363,2.59,2.85,New subscriber,C: nudge

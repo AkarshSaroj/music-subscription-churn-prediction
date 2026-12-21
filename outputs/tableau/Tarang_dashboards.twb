@@ -1,0 +1,2429 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<workbook locale='en_US' source-build='2026.3.2' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <style-theme name='smooth' />
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+    </datasource>
+    <datasource caption="Headline KPIs" inline='true' name="federated.tmkp0000000000000000000000" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="kpis.csv" name="textscan.tmkp">
+            <connection class='textscan' directory="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau" filename="kpis.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.tmkp" name="kpis.csv" table="[kpis#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype="string" name="Metric" ordinal='0' />
+            <column datatype="real" name="Value" ordinal='1' />
+            <column datatype="string" name="Display" ordinal='2' />
+            <column datatype="string" name="Caption" ordinal='3' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype="string" name="[Metric]" role="dimension" type="nominal" />
+      <column aggregation='Sum' datatype="real" name="[Value]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Display]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Caption]" role="dimension" type="nominal" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau/extracts/kpis.hyper" default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/20/2026 12:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='' increment-value='%null%' refresh-type='create' rows-inserted='12' timestamp-start='2026-12-20 12:00:00.000' />
+          </refresh>
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption="Monthly KPIs" inline='true' name="federated.tmmo0000000000000000000000" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="monthly_kpis.csv" name="textscan.tmmo">
+            <connection class='textscan' directory="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau" filename="monthly_kpis.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.tmmo" name="monthly_kpis.csv" table="[monthly_kpis#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype="date" name="Date" ordinal='0' />
+            <column datatype="integer" name="Paying Subscribers" ordinal='1' />
+            <column datatype="real" name="Revenue Rs Crore" ordinal='2' />
+            <column datatype="real" name="ARPPU Rs" ordinal='3' />
+            <column datatype="real" name="Monthly Churn Rate" ordinal='4' />
+            <column datatype="integer" name="MAPL" ordinal='5' />
+            <column datatype="real" name="MAPL Share Of Payers" ordinal='6' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype="date" name="[Date]" role="dimension" type="nominal" />
+      <column aggregation='Sum' datatype="integer" default-format="n#,##0" name="[Paying Subscribers]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0.0" cr"' name="[Revenue Rs Crore]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0' name="[ARPPU Rs]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format="p0.0%" name="[Monthly Churn Rate]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="integer" name="[MAPL]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format="p0%" name="[MAPL Share Of Payers]" role="measure" type="quantitative" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau/extracts/monthly_kpis.hyper" default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/20/2026 12:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='' increment-value='%null%' refresh-type='create' rows-inserted='25' timestamp-start='2026-12-20 12:00:00.000' />
+          </refresh>
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption="Cohort retention" inline='true' name="federated.tmco0000000000000000000000" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="cohort_retention.csv" name="textscan.tmco">
+            <connection class='textscan' directory="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau" filename="cohort_retention.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.tmco" name="cohort_retention.csv" table="[cohort_retention#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype="string" name="Cohort" ordinal='0' />
+            <column datatype="integer" name="Months Since Start" ordinal='1' />
+            <column datatype="integer" name="Cohort Users" ordinal='2' />
+            <column datatype="real" name="Retention" ordinal='3' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype="string" name="[Cohort]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Months Since Start]" role="dimension" type="ordinal" />
+      <column aggregation='Sum' datatype="integer" name="[Cohort Users]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format="p0%" name="[Retention]" role="measure" type="quantitative" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau/extracts/cohort_retention.hyper" default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/20/2026 12:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='' increment-value='%null%' refresh-type='create' rows-inserted='294' timestamp-start='2026-12-20 12:00:00.000' />
+          </refresh>
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption="Churn by segment" inline='true' name="federated.tmsg0000000000000000000000" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="churn_by_segment.csv" name="textscan.tmsg">
+            <connection class='textscan' directory="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau" filename="churn_by_segment.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.tmsg" name="churn_by_segment.csv" table="[churn_by_segment#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype="string" name="Segment Type" ordinal='0' />
+            <column datatype="string" name="Segment" ordinal='1' />
+            <column datatype="integer" name="Users" ordinal='2' />
+            <column datatype="real" name="Churn Rate" ordinal='3' />
+            <column datatype="real" name="Lift" ordinal='4' />
+            <column datatype="real" name="Revenue At Risk Rs" ordinal='5' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype="string" name="[Segment Type]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Segment]" role="dimension" type="nominal" />
+      <column aggregation='Sum' datatype="integer" name="[Users]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format="p0.0%" name="[Churn Rate]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" name="[Lift]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0' name="[Revenue At Risk Rs]" role="measure" type="quantitative" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau/extracts/churn_by_segment.hyper" default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/20/2026 12:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='' increment-value='%null%' refresh-type='create' rows-inserted='65' timestamp-start='2026-12-20 12:00:00.000' />
+          </refresh>
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption="Survival by group" inline='true' name="federated.tmsv0000000000000000000000" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="survival_by_group.csv" name="textscan.tmsv">
+            <connection class='textscan' directory="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau" filename="survival_by_group.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.tmsv" name="survival_by_group.csv" table="[survival_by_group#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype="string" name="Grouping" ordinal='0' />
+            <column datatype="string" name="Group" ordinal='1' />
+            <column datatype="integer" name="Users" ordinal='2' />
+            <column datatype="real" name="Retention 3 Months" ordinal='3' />
+            <column datatype="real" name="Retention 12 Months" ordinal='4' />
+            <column datatype="real" name="Median Months" ordinal='5' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype="string" name="[Grouping]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Group]" role="dimension" type="nominal" />
+      <column aggregation='Sum' datatype="integer" name="[Users]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format="p0%" name="[Retention 3 Months]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format="p0%" name="[Retention 12 Months]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" name="[Median Months]" role="measure" type="quantitative" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau/extracts/survival_by_group.hyper" default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/20/2026 12:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='' increment-value='%null%' refresh-type='create' rows-inserted='18' timestamp-start='2026-12-20 12:00:00.000' />
+          </refresh>
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption="Risk deciles" inline='true' name="federated.tmrd0000000000000000000000" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="risk_deciles.csv" name="textscan.tmrd">
+            <connection class='textscan' directory="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau" filename="risk_deciles.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.tmrd" name="risk_deciles.csv" table="[risk_deciles#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype="integer" name="Risk Decile" ordinal='0' />
+            <column datatype="string" name="Series" ordinal='1' />
+            <column datatype="real" name="Churn Rate" ordinal='2' />
+            <column datatype="integer" name="Users" ordinal='3' />
+            <column datatype="integer" name="Churners" ordinal='4' />
+            <column datatype="real" name="Expected Loss Rs" ordinal='5' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype="integer" name="[Risk Decile]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[Series]" role="dimension" type="nominal" />
+      <column aggregation='Sum' datatype="real" default-format="p0%" name="[Churn Rate]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="integer" name="[Users]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="integer" name="[Churners]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0' name="[Expected Loss Rs]" role="measure" type="quantitative" />
+      <column-instance column="[Series]" derivation="None" name="[none:Series:nk]" pivot='key' type="nominal" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau/extracts/risk_deciles.hyper" default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/20/2026 12:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='' increment-value='%null%' refresh-type='create' rows-inserted='20' timestamp-start='2026-12-20 12:00:00.000' />
+          </refresh>
+        </connection>
+      </extract>
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field="[none:Series:nk]" type='palette'>
+            <map to="#7f7f7f">
+              <bucket>"Actual"</bucket>
+            </map>
+            <map to="#257de0">
+              <bucket>"Predicted"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+    </datasource>
+    <datasource caption="Model scorecard" inline='true' name="federated.tmms0000000000000000000000" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="model_scorecard.csv" name="textscan.tmms">
+            <connection class='textscan' directory="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau" filename="model_scorecard.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.tmms" name="model_scorecard.csv" table="[model_scorecard#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype="string" name="Model" ordinal='0' />
+            <column datatype="real" name="ROC AUC" ordinal='1' />
+            <column datatype="real" name="PR AUC" ordinal='2' />
+            <column datatype="real" name="Top 10 Pct Capture" ordinal='3' />
+            <column datatype="real" name="Lift At 10 Pct" ordinal='4' />
+            <column datatype="integer" name="Is AI" ordinal='5' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype="string" name="[Model]" role="dimension" type="nominal" />
+      <column aggregation='Sum' datatype="real" default-format="n#,##0.000" name="[ROC AUC]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format="n#,##0.000" name="[PR AUC]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format="p0%" name="[Top 10 Pct Capture]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" name="[Lift At 10 Pct]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Is AI]" role="dimension" type="ordinal" />
+      <column-instance column="[Is AI]" derivation="None" name="[none:Is AI:ok]" pivot='key' type="ordinal" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau/extracts/model_scorecard.hyper" default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/20/2026 12:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='' increment-value='%null%' refresh-type='create' rows-inserted='4' timestamp-start='2026-12-20 12:00:00.000' />
+          </refresh>
+        </connection>
+      </extract>
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field="[none:Is AI:ok]" type='palette'>
+            <map to="#257de0">
+              <bucket>"1"</bucket>
+            </map>
+            <map to="#bfbfbf">
+              <bucket>"0"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+    </datasource>
+    <datasource caption="Churn drivers" inline='true' name="federated.tmdr0000000000000000000000" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="drivers.csv" name="textscan.tmdr">
+            <connection class='textscan' directory="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau" filename="drivers.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.tmdr" name="drivers.csv" table="[drivers#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype="string" name="Driver" ordinal='0' />
+            <column datatype="string" name="Family" ordinal='1' />
+            <column datatype="real" name="Mean Abs SHAP" ordinal='2' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype="string" name="[Driver]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Family]" role="dimension" type="nominal" />
+      <column aggregation='Sum' datatype="real" default-format="n#,##0.00" name="[Mean Abs SHAP]" role="measure" type="quantitative" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau/extracts/drivers.hyper" default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/20/2026 12:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='' increment-value='%null%' refresh-type='create' rows-inserted='12' timestamp-start='2026-12-20 12:00:00.000' />
+          </refresh>
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption="Personas" inline='true' name="federated.tmpe0000000000000000000000" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="personas.csv" name="textscan.tmpe">
+            <connection class='textscan' directory="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau" filename="personas.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.tmpe" name="personas.csv" table="[personas#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype="string" name="Persona" ordinal='0' />
+            <column datatype="integer" name="Users" ordinal='1' />
+            <column datatype="real" name="Avg Probability" ordinal='2' />
+            <column datatype="real" name="Churn Rate" ordinal='3' />
+            <column datatype="integer" name="Churners" ordinal='4' />
+            <column datatype="real" name="Share Of All Churners" ordinal='5' />
+            <column datatype="real" name="Revenue At Risk Rs Lakh" ordinal='6' />
+            <column datatype="real" name="Expected Loss Rs Lakh" ordinal='7' />
+            <column datatype="string" name="Main Reason" ordinal='8' />
+            <column datatype="string" name="Offer" ordinal='9' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype="string" name="[Persona]" role="dimension" type="nominal" />
+      <column aggregation='Sum' datatype="integer" default-format="n#,##0" name="[Users]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format="p0%" name="[Avg Probability]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format="p0%" name="[Churn Rate]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="integer" default-format="n#,##0" name="[Churners]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format="p0%" name="[Share Of All Churners]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0.0" L"' name="[Revenue At Risk Rs Lakh]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0.0" L"' name="[Expected Loss Rs Lakh]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Main Reason]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Offer]" role="dimension" type="nominal" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau/extracts/personas.hyper" default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/20/2026 12:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='' increment-value='%null%' refresh-type='create' rows-inserted='5' timestamp-start='2026-12-20 12:00:00.000' />
+          </refresh>
+        </connection>
+      </extract>
+    </datasource>
+    <datasource caption="Retention plans" inline='true' name="federated.tmrp0000000000000000000000" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="retention_plans.csv" name="textscan.tmrp">
+            <connection class='textscan' directory="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau" filename="retention_plans.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.tmrp" name="retention_plans.csv" table="[retention_plans#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype="string" name="Plan" ordinal='0' />
+            <column datatype="string" name="Basis" ordinal='1' />
+            <column datatype="string" name="Offer Effect" ordinal='2' />
+            <column datatype="integer" name="Users" ordinal='3' />
+            <column datatype="real" name="Cost Rs Lakh" ordinal='4' />
+            <column datatype="real" name="Saves" ordinal='5' />
+            <column datatype="real" name="Net Rs Lakh" ordinal='6' />
+            <column datatype="real" name="ROI" ordinal='7' />
+            <column datatype="integer" name="Is Targeted" ordinal='8' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype="string" name="[Plan]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Basis]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Offer Effect]" role="dimension" type="nominal" />
+      <column aggregation='Sum' datatype="integer" default-format="n#,##0" name="[Users]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0.0" L"' name="[Cost Rs Lakh]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format="n#,##0" name="[Saves]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0.0" L";"-Rs "#,##0.0" L"' name="[Net Rs Lakh]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format='n#,##0.0"x";-#,##0.0"x"' name="[ROI]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Is Targeted]" role="dimension" type="ordinal" />
+      <column-instance column="[Is Targeted]" derivation="None" name="[none:Is Targeted:ok]" pivot='key' type="ordinal" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau/extracts/retention_plans.hyper" default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/20/2026 12:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='' increment-value='%null%' refresh-type='create' rows-inserted='24' timestamp-start='2026-12-20 12:00:00.000' />
+          </refresh>
+        </connection>
+      </extract>
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field="[none:Is Targeted:ok]" type='palette'>
+            <map to="#257de0">
+              <bucket>"1"</bucket>
+            </map>
+            <map to="#bfbfbf">
+              <bucket>"0"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+    </datasource>
+    <datasource caption="Targeting mix" inline='true' name="federated.tmtm0000000000000000000000" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="targeting_mix.csv" name="textscan.tmtm">
+            <connection class='textscan' directory="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau" filename="targeting_mix.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.tmtm" name="targeting_mix.csv" table="[targeting_mix#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype="string" name="Persona" ordinal='0' />
+            <column datatype="string" name="Offer" ordinal='1' />
+            <column datatype="integer" name="Users" ordinal='2' />
+            <column datatype="real" name="Cost Rs" ordinal='3' />
+            <column datatype="real" name="Expected Saves" ordinal='4' />
+            <column datatype="real" name="Actual Churn Rate" ordinal='5' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype="string" name="[Persona]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Offer]" role="dimension" type="nominal" />
+      <column aggregation='Sum' datatype="integer" default-format="n#,##0" name="[Users]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0' name="[Cost Rs]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" name="[Expected Saves]" role="measure" type="quantitative" />
+      <column aggregation='Sum' datatype="real" name="[Actual Churn Rate]" role="measure" type="quantitative" />
+      <column-instance column="[Offer]" derivation="None" name="[none:Offer:nk]" pivot='key' type="nominal" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau/extracts/targeting_mix.hyper" default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/20/2026 12:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='' increment-value='%null%' refresh-type='create' rows-inserted='5' timestamp-start='2026-12-20 12:00:00.000' />
+          </refresh>
+        </connection>
+      </extract>
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field="[none:Offer:nk]" type='palette'>
+            <map to="#257de0">
+              <bucket>"A: 30% off next month"</bucket>
+            </map>
+            <map to="#f47230">
+              <bucket>"B: free month"</bucket>
+            </map>
+            <map to="#00b894">
+              <bucket>"C: nudge"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+    </datasource>
+    <datasource caption="Review themes" inline='true' name="federated.tmrt0000000000000000000000" version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption="review_themes.csv" name="textscan.tmrt">
+            <connection class='textscan' directory="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau" filename="review_themes.csv" password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.tmrt" name="review_themes.csv" table="[review_themes#csv]" type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype="string" name="Theme" ordinal='0' />
+            <column datatype="string" name="App" ordinal='1' />
+            <column datatype="real" name="Share" ordinal='2' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column datatype="string" name="[Theme]" role="dimension" type="nominal" />
+      <column datatype="string" name="[App]" role="dimension" type="nominal" />
+      <column aggregation='Sum' datatype="real" default-format="p0%" name="[Share]" role="measure" type="quantitative" />
+      <extract count='-1' enabled='true' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname="/Users/akarshsaroj/music-app-churn-prediction/outputs/tableau/extracts/review_themes.hyper" default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/20/2026 12:00:00 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='' increment-value='%null%' refresh-type='create' rows-inserted='50' timestamp-start='2026-12-20 12:00:00.000' />
+          </refresh>
+        </connection>
+      </extract>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="KPI Paying subscribers">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Headline KPIs" name="federated.tmkp0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmkp0000000000000000000000">
+            <column datatype="string" name="[Display]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Metric]" role="dimension" type="nominal" />
+            <column-instance column="[Display]" derivation="Attribute" name="[attr:Display:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmkp0000000000000000000000].[none:Metric:nk]"><groupfilter function='member' level="[none:Metric:nk]" member='"Paying subscribers"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <slices>
+            <column>[federated.tmkp0000000000000000000000].[none:Metric:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.tmkp0000000000000000000000].[attr:Display:nk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text><run bold="true" fontcolor="#257de0" fontsize="24">&lt;[federated.tmkp0000000000000000000000].[attr:Display:nk]&gt;</run><run>Æ&#10;</run><run fontcolor="#666666" fontsize="9">Paying subscribers, Feb 2017 (1.00M in Jan 2016)</run></formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI Monthly revenue">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Headline KPIs" name="federated.tmkp0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmkp0000000000000000000000">
+            <column datatype="string" name="[Display]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Metric]" role="dimension" type="nominal" />
+            <column-instance column="[Display]" derivation="Attribute" name="[attr:Display:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmkp0000000000000000000000].[none:Metric:nk]"><groupfilter function='member' level="[none:Metric:nk]" member='"Monthly revenue"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <slices>
+            <column>[federated.tmkp0000000000000000000000].[none:Metric:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.tmkp0000000000000000000000].[attr:Display:nk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text><run bold="true" fontcolor="#257de0" fontsize="24">&lt;[federated.tmkp0000000000000000000000].[attr:Display:nk]&gt;</run><run>Æ&#10;</run><run fontcolor="#666666" fontsize="9">Revenue in Feb 2017 (ARPPU Rs 124, down from Rs 148)</run></formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI Churn March">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Headline KPIs" name="federated.tmkp0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmkp0000000000000000000000">
+            <column datatype="string" name="[Display]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Metric]" role="dimension" type="nominal" />
+            <column-instance column="[Display]" derivation="Attribute" name="[attr:Display:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmkp0000000000000000000000].[none:Metric:nk]"><groupfilter function='member' level="[none:Metric:nk]" member='"Churn March"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <slices>
+            <column>[federated.tmkp0000000000000000000000].[none:Metric:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.tmkp0000000000000000000000].[attr:Display:nk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text><run bold="true" fontcolor="#333333" fontsize="24">&lt;[federated.tmkp0000000000000000000000].[attr:Display:nk]&gt;</run><run>Æ&#10;</run><run fontcolor="#666666" fontsize="9">Churn among 970,960 plans expiring in Mar 2017 (Feb: 6.4%)</run></formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI MAPL share">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Headline KPIs" name="federated.tmkp0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmkp0000000000000000000000">
+            <column datatype="string" name="[Display]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Metric]" role="dimension" type="nominal" />
+            <column-instance column="[Display]" derivation="Attribute" name="[attr:Display:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmkp0000000000000000000000].[none:Metric:nk]"><groupfilter function='member' level="[none:Metric:nk]" member='"MAPL share"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <slices>
+            <column>[federated.tmkp0000000000000000000000].[none:Metric:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.tmkp0000000000000000000000].[attr:Display:nk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text><run bold="true" fontcolor="#257de0" fontsize="24">&lt;[federated.tmkp0000000000000000000000].[attr:Display:nk]&gt;</run><run>Æ&#10;</run><run fontcolor="#666666" fontsize="9">North Star: payers active 10+ days in Feb 2017</run></formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI ROC AUC">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Headline KPIs" name="federated.tmkp0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmkp0000000000000000000000">
+            <column datatype="string" name="[Display]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Metric]" role="dimension" type="nominal" />
+            <column-instance column="[Display]" derivation="Attribute" name="[attr:Display:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmkp0000000000000000000000].[none:Metric:nk]"><groupfilter function='member' level="[none:Metric:nk]" member='"ROC AUC"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <slices>
+            <column>[federated.tmkp0000000000000000000000].[none:Metric:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.tmkp0000000000000000000000].[attr:Display:nk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text><run bold="true" fontcolor="#257de0" fontsize="24">&lt;[federated.tmkp0000000000000000000000].[attr:Display:nk]&gt;</run><run>Æ&#10;</run><run fontcolor="#666666" fontsize="9">Model ROC-AUC on March (out of time)</run></formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI Top decile capture">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Headline KPIs" name="federated.tmkp0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmkp0000000000000000000000">
+            <column datatype="string" name="[Display]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Metric]" role="dimension" type="nominal" />
+            <column-instance column="[Display]" derivation="Attribute" name="[attr:Display:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmkp0000000000000000000000].[none:Metric:nk]"><groupfilter function='member' level="[none:Metric:nk]" member='"Top decile capture"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <slices>
+            <column>[federated.tmkp0000000000000000000000].[none:Metric:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.tmkp0000000000000000000000].[attr:Display:nk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text><run bold="true" fontcolor="#257de0" fontsize="24">&lt;[federated.tmkp0000000000000000000000].[attr:Display:nk]&gt;</run><run>Æ&#10;</run><run fontcolor="#666666" fontsize="9">Churners caught in the riskiest 10% (rule: 46%)</run></formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI Revenue at risk">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Headline KPIs" name="federated.tmkp0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmkp0000000000000000000000">
+            <column datatype="string" name="[Display]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Metric]" role="dimension" type="nominal" />
+            <column-instance column="[Display]" derivation="Attribute" name="[attr:Display:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmkp0000000000000000000000].[none:Metric:nk]"><groupfilter function='member' level="[none:Metric:nk]" member='"Revenue at risk"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <slices>
+            <column>[federated.tmkp0000000000000000000000].[none:Metric:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.tmkp0000000000000000000000].[attr:Display:nk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text><run bold="true" fontcolor="#333333" fontsize="24">&lt;[federated.tmkp0000000000000000000000].[attr:Display:nk]&gt;</run><run>Æ&#10;</run><run fontcolor="#666666" fontsize="9">Monthly revenue of March churners</run></formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI Calibration gap">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Headline KPIs" name="federated.tmkp0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmkp0000000000000000000000">
+            <column datatype="string" name="[Display]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Metric]" role="dimension" type="nominal" />
+            <column-instance column="[Display]" derivation="Attribute" name="[attr:Display:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmkp0000000000000000000000].[none:Metric:nk]"><groupfilter function='member' level="[none:Metric:nk]" member='"Calibration gap"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <slices>
+            <column>[federated.tmkp0000000000000000000000].[none:Metric:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.tmkp0000000000000000000000].[attr:Display:nk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text><run bold="true" fontcolor="#257de0" fontsize="24">&lt;[federated.tmkp0000000000000000000000].[attr:Display:nk]&gt;</run><run>Æ&#10;</run><run fontcolor="#666666" fontsize="9">Worst decile gap after recalibration (target 2 pts)</run></formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI Targeted users">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Headline KPIs" name="federated.tmkp0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmkp0000000000000000000000">
+            <column datatype="string" name="[Display]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Metric]" role="dimension" type="nominal" />
+            <column-instance column="[Display]" derivation="Attribute" name="[attr:Display:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmkp0000000000000000000000].[none:Metric:nk]"><groupfilter function='member' level="[none:Metric:nk]" member='"Targeted users"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <slices>
+            <column>[federated.tmkp0000000000000000000000].[none:Metric:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.tmkp0000000000000000000000].[attr:Display:nk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text><run bold="true" fontcolor="#257de0" fontsize="24">&lt;[federated.tmkp0000000000000000000000].[attr:Display:nk]&gt;</run><run>Æ&#10;</run><run fontcolor="#666666" fontsize="9">Users targeted within the Rs 5 lakh budget</run></formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI Plan net">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Headline KPIs" name="federated.tmkp0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmkp0000000000000000000000">
+            <column datatype="string" name="[Display]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Metric]" role="dimension" type="nominal" />
+            <column-instance column="[Display]" derivation="Attribute" name="[attr:Display:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmkp0000000000000000000000].[none:Metric:nk]"><groupfilter function='member' level="[none:Metric:nk]" member='"Plan net"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <slices>
+            <column>[federated.tmkp0000000000000000000000].[none:Metric:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.tmkp0000000000000000000000].[attr:Display:nk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text><run bold="true" fontcolor="#257de0" fontsize="24">&lt;[federated.tmkp0000000000000000000000].[attr:Display:nk]&gt;</run><run>Æ&#10;</run><run fontcolor="#666666" fontsize="9">Net value, one month (blanket 30% off loses Rs 1.14 crore)</run></formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI Plan ROI">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Headline KPIs" name="federated.tmkp0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmkp0000000000000000000000">
+            <column datatype="string" name="[Display]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Metric]" role="dimension" type="nominal" />
+            <column-instance column="[Display]" derivation="Attribute" name="[attr:Display:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmkp0000000000000000000000].[none:Metric:nk]"><groupfilter function='member' level="[none:Metric:nk]" member='"Plan ROI"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <slices>
+            <column>[federated.tmkp0000000000000000000000].[none:Metric:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.tmkp0000000000000000000000].[attr:Display:nk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text><run bold="true" fontcolor="#257de0" fontsize="24">&lt;[federated.tmkp0000000000000000000000].[attr:Display:nk]&gt;</run><run>Æ&#10;</run><run fontcolor="#666666" fontsize="9">Return on offer spend (3.3x on margin basis)</run></formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="KPI AB sample">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Headline KPIs" name="federated.tmkp0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmkp0000000000000000000000">
+            <column datatype="string" name="[Display]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Metric]" role="dimension" type="nominal" />
+            <column-instance column="[Display]" derivation="Attribute" name="[attr:Display:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot='key' type="nominal" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmkp0000000000000000000000].[none:Metric:nk]"><groupfilter function='member' level="[none:Metric:nk]" member='"AB sample"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <slices>
+            <column>[federated.tmkp0000000000000000000000].[none:Metric:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.tmkp0000000000000000000000].[attr:Display:nk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text><run bold="true" fontcolor="#257de0" fontsize="24">&lt;[federated.tmkp0000000000000000000000].[attr:Display:nk]&gt;</run><run>Æ&#10;</run><run fontcolor="#666666" fontsize="9">A/B users needed (80/20, 10% relative drop)</run></formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+    </worksheet>
+    <worksheet name="Subscribers by month">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Paying subscribers grew 22% in 13 months</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Monthly KPIs" name="federated.tmmo0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmmo0000000000000000000000">
+            <column datatype="date" name="[Date]" role="dimension" type="nominal" />
+            <column aggregation='Sum' datatype="integer" default-format="n#,##0" name="[Paying Subscribers]" role="measure" type="quantitative" />
+            <column-instance column="[Date]" derivation="None" name="[none:Date:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[Paying Subscribers]" derivation="Sum" name="[sum:Paying Subscribers:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Line" />
+            <encodings>
+            </encodings>
+            <customized-tooltip>
+              <formatted-text><run>&lt;[federated.tmmo0000000000000000000000].[none:Date:qk]&gt;
+Paying Subscribers: &lt;[federated.tmmo0000000000000000000000].[sum:Paying Subscribers:qk]&gt;</run></formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'><format attr='mark-color' value="#257de0" /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.tmmo0000000000000000000000].[sum:Paying Subscribers:qk]</rows>
+        <cols>[federated.tmmo0000000000000000000000].[none:Date:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Revenue by month">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Monthly revenue (Rs crore) grew more slowly: ARPPU fell</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Monthly KPIs" name="federated.tmmo0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmmo0000000000000000000000">
+            <column datatype="date" name="[Date]" role="dimension" type="nominal" />
+            <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0.0" cr"' name="[Revenue Rs Crore]" role="measure" type="quantitative" />
+            <column-instance column="[Date]" derivation="None" name="[none:Date:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[Revenue Rs Crore]" derivation="Sum" name="[sum:Revenue Rs Crore:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Line" />
+            <encodings>
+            </encodings>
+            <customized-tooltip>
+              <formatted-text><run>&lt;[federated.tmmo0000000000000000000000].[none:Date:qk]&gt;
+Revenue Rs Crore: &lt;[federated.tmmo0000000000000000000000].[sum:Revenue Rs Crore:qk]&gt;</run></formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'><format attr='mark-color' value="#257de0" /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.tmmo0000000000000000000000].[sum:Revenue Rs Crore:qk]</rows>
+        <cols>[federated.tmmo0000000000000000000000].[none:Date:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Churn by month">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Monthly churn rate (rebuilt from transactions)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Monthly KPIs" name="federated.tmmo0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmmo0000000000000000000000">
+            <column datatype="date" name="[Date]" role="dimension" type="nominal" />
+            <column aggregation='Sum' datatype="real" default-format="p0.0%" name="[Monthly Churn Rate]" role="measure" type="quantitative" />
+            <column-instance column="[Date]" derivation="None" name="[none:Date:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[Monthly Churn Rate]" derivation="Sum" name="[sum:Monthly Churn Rate:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Line" />
+            <encodings>
+            </encodings>
+            <customized-tooltip>
+              <formatted-text><run>&lt;[federated.tmmo0000000000000000000000].[none:Date:qk]&gt;
+Monthly Churn Rate: &lt;[federated.tmmo0000000000000000000000].[sum:Monthly Churn Rate:qk]&gt;</run></formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'><format attr='mark-color' value="#f47230" /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.tmmo0000000000000000000000].[sum:Monthly Churn Rate:qk]</rows>
+        <cols>[federated.tmmo0000000000000000000000].[none:Date:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="MAPL by month">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>North Star: share of payers active 10+ days</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Monthly KPIs" name="federated.tmmo0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmmo0000000000000000000000">
+            <column datatype="date" name="[Date]" role="dimension" type="nominal" />
+            <column aggregation='Sum' datatype="real" default-format="p0%" name="[MAPL Share Of Payers]" role="measure" type="quantitative" />
+            <column-instance column="[Date]" derivation="None" name="[none:Date:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[MAPL Share Of Payers]" derivation="Sum" name="[sum:MAPL Share Of Payers:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Line" />
+            <encodings>
+            </encodings>
+            <customized-tooltip>
+              <formatted-text><run>&lt;[federated.tmmo0000000000000000000000].[none:Date:qk]&gt;
+MAPL Share Of Payers: &lt;[federated.tmmo0000000000000000000000].[sum:MAPL Share Of Payers:qk]&gt;</run></formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'><format attr='mark-color' value="#00b894" /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.tmmo0000000000000000000000].[sum:MAPL Share Of Payers:qk]</rows>
+        <cols>[federated.tmmo0000000000000000000000].[none:Date:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Cohort retention">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Cohort retention: share of each first-payment cohort still paying</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Cohort retention" name="federated.tmco0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmco0000000000000000000000">
+            <column datatype="string" name="[Cohort]" role="dimension" type="nominal" />
+            <column datatype="integer" name="[Months Since Start]" role="dimension" type="ordinal" />
+            <column aggregation='Sum' datatype="real" default-format="p0%" name="[Retention]" role="measure" type="quantitative" />
+            <column-instance column="[Retention]" derivation="Avg" name="[avg:Retention:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[Cohort]" derivation="None" name="[none:Cohort:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Months Since Start]" derivation="None" name="[none:Months Since Start:ok]" pivot='key' type="ordinal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Square" />
+            <encodings>
+              <color column="[federated.tmco0000000000000000000000].[avg:Retention:qk]" />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text><run>Cohort &lt;[federated.tmco0000000000000000000000].[none:Cohort:nk]&gt;, month &lt;[federated.tmco0000000000000000000000].[none:Months Since Start:ok]&gt;
+Still paying: &lt;[federated.tmco0000000000000000000000].[avg:Retention:qk]&gt;</run></formatted-text>
+            </customized-tooltip>
+          </pane>
+        </panes>
+        <rows>[federated.tmco0000000000000000000000].[none:Cohort:nk]</rows>
+        <cols>[federated.tmco0000000000000000000000].[none:Months Since Start:ok]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Churn by segment">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>March 2017 churn rate by segment (pick a segment type)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Churn by segment" name="federated.tmsg0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmsg0000000000000000000000">
+            <column aggregation='Sum' datatype="real" default-format="p0.0%" name="[Churn Rate]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Segment]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Segment Type]" role="dimension" type="nominal" />
+            <column aggregation='Sum' datatype="integer" name="[Users]" role="measure" type="quantitative" />
+            <column-instance column="[Churn Rate]" derivation="Avg" name="[avg:Churn Rate:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[Segment Type]" derivation="None" name="[none:Segment Type:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Segment]" derivation="None" name="[none:Segment:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Users]" derivation="Sum" name="[sum:Users:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmsg0000000000000000000000].[none:Segment Type:nk]"><groupfilter function='member' level="[none:Segment Type:nk]" member='"Payment method"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <sort class='computed' column="[federated.tmsg0000000000000000000000].[none:Segment:nk]" direction='DESC' using="[federated.tmsg0000000000000000000000].[avg:Churn Rate:qk]" />
+          <slices>
+            <column>[federated.tmsg0000000000000000000000].[none:Segment Type:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <text column="[federated.tmsg0000000000000000000000].[avg:Churn Rate:qk]" />
+              <tooltip column="[federated.tmsg0000000000000000000000].[sum:Users:qk]" />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /><format attr='mark-color' value="#f47230" /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.tmsg0000000000000000000000].[none:Segment:nk]</rows>
+        <cols>[federated.tmsg0000000000000000000000].[avg:Churn Rate:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Risk deciles">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Predicted vs actual churn by risk decile, March 2017 (1 = riskiest)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Risk deciles" name="federated.tmrd0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmrd0000000000000000000000">
+            <column aggregation='Sum' datatype="real" default-format="p0%" name="[Churn Rate]" role="measure" type="quantitative" />
+            <column datatype="integer" name="[Risk Decile]" role="dimension" type="ordinal" />
+            <column datatype="string" name="[Series]" role="dimension" type="nominal" />
+            <column-instance column="[Risk Decile]" derivation="None" name="[none:Risk Decile:ok]" pivot='key' type="ordinal" />
+            <column-instance column="[Series]" derivation="None" name="[none:Series:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Churn Rate]" derivation="Sum" name="[sum:Churn Rate:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.tmrd0000000000000000000000].[none:Series:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.tmrd0000000000000000000000].[sum:Churn Rate:qk]</rows>
+        <cols>([federated.tmrd0000000000000000000000].[none:Risk Decile:ok] / [federated.tmrd0000000000000000000000].[none:Series:nk])</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Model vs baselines">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Churners caught in the riskiest 10%: model vs simple rules</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Model scorecard" name="federated.tmms0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmms0000000000000000000000">
+            <column datatype="integer" name="[Is AI]" role="dimension" type="ordinal" />
+            <column datatype="string" name="[Model]" role="dimension" type="nominal" />
+            <column aggregation='Sum' datatype="real" default-format="p0%" name="[Top 10 Pct Capture]" role="measure" type="quantitative" />
+            <column-instance column="[Is AI]" derivation="None" name="[none:Is AI:ok]" pivot='key' type="ordinal" />
+            <column-instance column="[Model]" derivation="None" name="[none:Model:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Top 10 Pct Capture]" derivation="Sum" name="[sum:Top 10 Pct Capture:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <sort class='computed' column="[federated.tmms0000000000000000000000].[none:Model:nk]" direction='DESC' using="[federated.tmms0000000000000000000000].[sum:Top 10 Pct Capture:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.tmms0000000000000000000000].[none:Is AI:ok]" />
+              <text column="[federated.tmms0000000000000000000000].[sum:Top 10 Pct Capture:qk]" />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.tmms0000000000000000000000].[none:Model:nk]</rows>
+        <cols>[federated.tmms0000000000000000000000].[sum:Top 10 Pct Capture:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Churn drivers">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>What drives churn risk (mean |SHAP|, random March users)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Churn drivers" name="federated.tmdr0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmdr0000000000000000000000">
+            <column datatype="string" name="[Driver]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Family]" role="dimension" type="nominal" />
+            <column aggregation='Sum' datatype="real" default-format="n#,##0.00" name="[Mean Abs SHAP]" role="measure" type="quantitative" />
+            <column-instance column="[Family]" derivation="Attribute" name="[attr:Family:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Driver]" derivation="None" name="[none:Driver:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Mean Abs SHAP]" derivation="Sum" name="[sum:Mean Abs SHAP:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <sort class='computed' column="[federated.tmdr0000000000000000000000].[none:Driver:nk]" direction='DESC' using="[federated.tmdr0000000000000000000000].[sum:Mean Abs SHAP:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <text column="[federated.tmdr0000000000000000000000].[sum:Mean Abs SHAP:qk]" />
+              <tooltip column="[federated.tmdr0000000000000000000000].[attr:Family:nk]" />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /><format attr='mark-color' value="#257de0" /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.tmdr0000000000000000000000].[none:Driver:nk]</rows>
+        <cols>[federated.tmdr0000000000000000000000].[sum:Mean Abs SHAP:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Persona loss">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Risk personas (top 30% by risk): expected revenue loss per month</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Personas" name="federated.tmpe0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmpe0000000000000000000000">
+            <column aggregation='Sum' datatype="real" default-format="p0%" name="[Churn Rate]" role="measure" type="quantitative" />
+            <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0.0" L"' name="[Expected Loss Rs Lakh]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Main Reason]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Persona]" role="dimension" type="nominal" />
+            <column aggregation='Sum' datatype="integer" default-format="n#,##0" name="[Users]" role="measure" type="quantitative" />
+            <column-instance column="[Main Reason]" derivation="Attribute" name="[attr:Main Reason:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Persona]" derivation="None" name="[none:Persona:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Churn Rate]" derivation="Sum" name="[sum:Churn Rate:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[Expected Loss Rs Lakh]" derivation="Sum" name="[sum:Expected Loss Rs Lakh:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[Users]" derivation="Sum" name="[sum:Users:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <sort class='computed' column="[federated.tmpe0000000000000000000000].[none:Persona:nk]" direction='DESC' using="[federated.tmpe0000000000000000000000].[sum:Expected Loss Rs Lakh:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <text column="[federated.tmpe0000000000000000000000].[sum:Expected Loss Rs Lakh:qk]" />
+              <tooltip column="[federated.tmpe0000000000000000000000].[sum:Churn Rate:qk]" />
+              <tooltip column="[federated.tmpe0000000000000000000000].[sum:Users:qk]" />
+              <tooltip column="[federated.tmpe0000000000000000000000].[attr:Main Reason:nk]" />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /><format attr='mark-color' value="#f47230" /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.tmpe0000000000000000000000].[none:Persona:nk]</rows>
+        <cols>[federated.tmpe0000000000000000000000].[sum:Expected Loss Rs Lakh:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Persona churn">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Persona churn rate</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Personas" name="federated.tmpe0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmpe0000000000000000000000">
+            <column aggregation='Sum' datatype="real" default-format="p0%" name="[Churn Rate]" role="measure" type="quantitative" />
+            <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0.0" L"' name="[Expected Loss Rs Lakh]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Persona]" role="dimension" type="nominal" />
+            <column-instance column="[Persona]" derivation="None" name="[none:Persona:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Churn Rate]" derivation="Sum" name="[sum:Churn Rate:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[Expected Loss Rs Lakh]" derivation="Sum" name="[sum:Expected Loss Rs Lakh:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <sort class='computed' column="[federated.tmpe0000000000000000000000].[none:Persona:nk]" direction='DESC' using="[federated.tmpe0000000000000000000000].[sum:Expected Loss Rs Lakh:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <text column="[federated.tmpe0000000000000000000000].[sum:Churn Rate:qk]" />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /><format attr='mark-color' value="#7f7f7f" /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.tmpe0000000000000000000000].[none:Persona:nk]</rows>
+        <cols>[federated.tmpe0000000000000000000000].[sum:Churn Rate:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Retention by group">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Still subscribed 12 months after first payment (Kaplan-Meier)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Survival by group" name="federated.tmsv0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmsv0000000000000000000000">
+            <column datatype="string" name="[Group]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Grouping]" role="dimension" type="nominal" />
+            <column aggregation='Sum' datatype="real" name="[Median Months]" role="measure" type="quantitative" />
+            <column aggregation='Sum' datatype="real" default-format="p0%" name="[Retention 12 Months]" role="measure" type="quantitative" />
+            <column-instance column="[Group]" derivation="None" name="[none:Group:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Grouping]" derivation="None" name="[none:Grouping:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Median Months]" derivation="Sum" name="[sum:Median Months:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[Retention 12 Months]" derivation="Sum" name="[sum:Retention 12 Months:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmsv0000000000000000000000].[none:Grouping:nk]"><groupfilter function='member' level="[none:Grouping:nk]" member='"Payment method"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <sort class='computed' column="[federated.tmsv0000000000000000000000].[none:Group:nk]" direction='ASC' using="[federated.tmsv0000000000000000000000].[sum:Retention 12 Months:qk]" />
+          <slices>
+            <column>[federated.tmsv0000000000000000000000].[none:Grouping:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <text column="[federated.tmsv0000000000000000000000].[sum:Retention 12 Months:qk]" />
+              <tooltip column="[federated.tmsv0000000000000000000000].[sum:Median Months:qk]" />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /><format attr='mark-color' value="#00b894" /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.tmsv0000000000000000000000].[none:Group:nk]</rows>
+        <cols>[federated.tmsv0000000000000000000000].[sum:Retention 12 Months:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Plan comparison">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Net value of each plan for one month's renewals (Rs lakh)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Retention plans" name="federated.tmrp0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmrp0000000000000000000000">
+            <column datatype="string" name="[Basis]" role="dimension" type="nominal" />
+            <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0.0" L"' name="[Cost Rs Lakh]" role="measure" type="quantitative" />
+            <column datatype="integer" name="[Is Targeted]" role="dimension" type="ordinal" />
+            <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0.0" L";"-Rs "#,##0.0" L"' name="[Net Rs Lakh]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Offer Effect]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Plan]" role="dimension" type="nominal" />
+            <column aggregation='Sum' datatype="real" default-format='n#,##0.0"x";-#,##0.0"x"' name="[ROI]" role="measure" type="quantitative" />
+            <column-instance column="[Basis]" derivation="None" name="[none:Basis:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Is Targeted]" derivation="None" name="[none:Is Targeted:ok]" pivot='key' type="ordinal" />
+            <column-instance column="[Offer Effect]" derivation="None" name="[none:Offer Effect:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Plan]" derivation="None" name="[none:Plan:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Cost Rs Lakh]" derivation="Sum" name="[sum:Cost Rs Lakh:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[Net Rs Lakh]" derivation="Sum" name="[sum:Net Rs Lakh:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[ROI]" derivation="Sum" name="[sum:ROI:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <filter class='categorical' column="[federated.tmrp0000000000000000000000].[none:Basis:nk]"><groupfilter function='member' level="[none:Basis:nk]" member='"Revenue"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <filter class='categorical' column="[federated.tmrp0000000000000000000000].[none:Offer Effect:nk]"><groupfilter function='member' level="[none:Offer Effect:nk]" member='"15%"' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' /></filter>
+          <sort class='computed' column="[federated.tmrp0000000000000000000000].[none:Plan:nk]" direction='DESC' using="[federated.tmrp0000000000000000000000].[sum:Net Rs Lakh:qk]" />
+          <slices>
+            <column>[federated.tmrp0000000000000000000000].[none:Basis:nk]</column>
+            <column>[federated.tmrp0000000000000000000000].[none:Offer Effect:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.tmrp0000000000000000000000].[none:Is Targeted:ok]" />
+              <text column="[federated.tmrp0000000000000000000000].[sum:Net Rs Lakh:qk]" />
+              <tooltip column="[federated.tmrp0000000000000000000000].[sum:ROI:qk]" />
+              <tooltip column="[federated.tmrp0000000000000000000000].[sum:Cost Rs Lakh:qk]" />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.tmrp0000000000000000000000].[none:Plan:nk]</rows>
+        <cols>[federated.tmrp0000000000000000000000].[sum:Net Rs Lakh:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Targeting mix">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Who the Rs 5 lakh plan contacts, and with which offer</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Targeting mix" name="federated.tmtm0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmtm0000000000000000000000">
+            <column aggregation='Sum' datatype="real" name="[Actual Churn Rate]" role="measure" type="quantitative" />
+            <column aggregation='Sum' datatype="real" default-format='c"Rs "#,##0' name="[Cost Rs]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Offer]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Persona]" role="dimension" type="nominal" />
+            <column aggregation='Sum' datatype="integer" default-format="n#,##0" name="[Users]" role="measure" type="quantitative" />
+            <column-instance column="[Offer]" derivation="None" name="[none:Offer:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Persona]" derivation="None" name="[none:Persona:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Actual Churn Rate]" derivation="Sum" name="[sum:Actual Churn Rate:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[Cost Rs]" derivation="Sum" name="[sum:Cost Rs:qk]" pivot='key' type="quantitative" />
+            <column-instance column="[Users]" derivation="Sum" name="[sum:Users:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <sort class='computed' column="[federated.tmtm0000000000000000000000].[none:Persona:nk]" direction='DESC' using="[federated.tmtm0000000000000000000000].[sum:Users:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.tmtm0000000000000000000000].[none:Offer:nk]" />
+              <text column="[federated.tmtm0000000000000000000000].[sum:Users:qk]" />
+              <tooltip column="[federated.tmtm0000000000000000000000].[sum:Cost Rs:qk]" />
+              <tooltip column="[federated.tmtm0000000000000000000000].[sum:Actual Churn Rate:qk]" />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.tmtm0000000000000000000000].[none:Persona:nk]</rows>
+        <cols>[federated.tmtm0000000000000000000000].[sum:Users:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Review themes">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Main complaint in 1-2 star Play Store reviews of Indian music apps (share per app)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Review themes" name="federated.tmrt0000000000000000000000" />
+          </datasources>
+          <datasource-dependencies datasource="federated.tmrt0000000000000000000000">
+            <column datatype="string" name="[App]" role="dimension" type="nominal" />
+            <column aggregation='Sum' datatype="real" default-format="p0%" name="[Share]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Theme]" role="dimension" type="nominal" />
+            <column-instance column="[App]" derivation="None" name="[none:App:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Theme]" derivation="None" name="[none:Theme:nk]" pivot='key' type="nominal" />
+            <column-instance column="[Share]" derivation="Sum" name="[sum:Share:qk]" pivot='key' type="quantitative" />
+          </datasource-dependencies>
+          <sort class='computed' column="[federated.tmrt0000000000000000000000].[none:Theme:nk]" direction='DESC' using="[federated.tmrt0000000000000000000000].[sum:Share:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class="Square" />
+            <encodings>
+              <color column="[federated.tmrt0000000000000000000000].[sum:Share:qk]" />
+              <text column="[federated.tmrt0000000000000000000000].[sum:Share:qk]" />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.tmrt0000000000000000000000].[none:Theme:nk]</rows>
+        <cols>[federated.tmrt0000000000000000000000].[none:App:nk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Subscriber health">
+      <style />
+      <size maxheight='768' maxwidth='1366' minheight='768' minwidth='1366' />
+      <datasources />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone x='878' y='1042' w='98243' h='4427' id='11' type-v2='text'><formatted-text><run bold='true' fontcolor="#1a1a1a" fontsize='17'>Subscriber health: 1.22M payers, but March 2017 churn hit 9.0%</run></formatted-text></zone>
+          <zone x='878' y='5469' w='98243' h='2865' id='12' type-v2='text'><formatted-text><run fontcolor="#666666" fontsize='10'>Fictional app on the real KKBox dataset (Taiwan, 2015-17), amounts in Rs · monthly view Feb 2015 to Feb 2017</run></formatted-text></zone>
+          <zone x='878' y='8854' w='24012' h='10938' id='13' name="KPI Paying subscribers" show-title="false" />
+          <zone x='25622' y='8854' w='24012' h='10938' id='14' name="KPI Monthly revenue" show-title="false" />
+          <zone x='50366' y='8854' w='24012' h='10938' id='15' name="KPI Churn March" show-title="false" />
+          <zone x='75110' y='8854' w='24012' h='10938' id='16' name="KPI MAPL share" show-title="false" />
+          <zone x='878' y='20833' w='32211' h='28646' id='17' name="Subscribers by month" show-title="true" />
+          <zone x='33821' y='20833' w='32211' h='28646' id='18' name="Revenue by month" show-title="true" />
+          <zone x='66764' y='20833' w='32357' h='28646' id='19' name="Churn by month" show-title="true" />
+          <zone x='878' y='50521' w='55637' h='48438' id='20' name="Cohort retention" show-title="true" />
+          <zone x='57394' y='50521' w='41728' h='6510' id='21' mode="dropdown" name="Churn by segment" param="[federated.tmsg0000000000000000000000].[none:Segment Type:nk]" type-v2='filter' values='relevant' />
+          <zone x='57394' y='57292' w='41728' h='41667' id='22' name="Churn by segment" show-title="true" />
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name="Churn risk &amp; drivers">
+      <style />
+      <size maxheight='768' maxwidth='1366' minheight='768' minwidth='1366' />
+      <datasources />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone x='878' y='1042' w='98243' h='4427' id='11' type-v2='text'><formatted-text><run bold='true' fontcolor="#1a1a1a" fontsize='17'>Churn risk: the riskiest 10% of users hold 61% of churners</run></formatted-text></zone>
+          <zone x='878' y='5469' w='98243' h='2865' id='12' type-v2='text'><formatted-text><run fontcolor="#666666" fontsize='10'>LightGBM trained on Feb 2017 renewals, tested once on Mar 2017 · probabilities recalibrated to the month's churn rate</run></formatted-text></zone>
+          <zone x='878' y='8854' w='24012' h='10938' id='13' name="KPI ROC AUC" show-title="false" />
+          <zone x='25622' y='8854' w='24012' h='10938' id='14' name="KPI Top decile capture" show-title="false" />
+          <zone x='50366' y='8854' w='24012' h='10938' id='15' name="KPI Revenue at risk" show-title="false" />
+          <zone x='75110' y='8854' w='24012' h='10938' id='16' name="KPI Calibration gap" show-title="false" />
+          <zone x='878' y='20833' w='40996' h='37760' id='17' name="Risk deciles" show-title="true" />
+          <zone x='878' y='58854' w='40996' h='3385' id='18' leg-item-layout='horz' name="Risk deciles" pane-specification-id='0' param="[federated.tmrd0000000000000000000000].[none:Series:nk]" show-title='false' type-v2='color' />
+          <zone x='42753' y='20833' w='27818' h='37760' id='19' name="Model vs baselines" show-title="true" />
+          <zone x='71303' y='20833' w='27818' h='78125' id='20' name="Churn drivers" show-title="true" />
+          <zone x='878' y='63021' w='40996' h='35938' id='21' name="Persona loss" show-title="true" />
+          <zone x='42753' y='59635' w='27818' h='6510' id='22' mode="dropdown" name="Retention by group" param="[federated.tmsv0000000000000000000000].[none:Grouping:nk]" type-v2='filter' values='relevant' />
+          <zone x='42753' y='66406' w='27818' h='32552' id='23' name="Retention by group" show-title="true" />
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name="Retention plan &amp; voice of customer">
+      <style />
+      <size maxheight='768' maxwidth='1366' minheight='768' minwidth='1366' />
+      <datasources />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone x='878' y='1042' w='98243' h='4427' id='11' type-v2='text'><formatted-text><run bold='true' fontcolor="#1a1a1a" fontsize='17'>Retention plan: Rs 5 lakh of targeted offers nets about Rs 67 lakh</run></formatted-text></zone>
+          <zone x='878' y='5469' w='98243' h='2865' id='12' type-v2='text'><formatted-text><run fontcolor="#666666" fontsize='10'>Expected value = p x offer effect x saved-subscriber value (Rs 2,007) - offer cost · backtested on March 2017 · reviews: Google Play, India</run></formatted-text></zone>
+          <zone x='878' y='8854' w='24012' h='10938' id='13' name="KPI Targeted users" show-title="false" />
+          <zone x='25622' y='8854' w='24012' h='10938' id='14' name="KPI Plan net" show-title="false" />
+          <zone x='50366' y='8854' w='24012' h='10938' id='15' name="KPI Plan ROI" show-title="false" />
+          <zone x='75110' y='8854' w='24012' h='10938' id='16' name="KPI AB sample" show-title="false" />
+          <zone x='878' y='20833' w='19766' h='6510' id='17' mode="dropdown" name="Plan comparison" param="[federated.tmrp0000000000000000000000].[none:Basis:nk]" type-v2='filter' values='relevant' />
+          <zone x='21376' y='20833' w='19766' h='6510' id='18' mode="dropdown" name="Plan comparison" param="[federated.tmrp0000000000000000000000].[none:Offer Effect:nk]" type-v2='filter' values='relevant' />
+          <zone x='878' y='27604' w='40996' h='32552' id='19' name="Plan comparison" show-title="true" />
+          <zone x='878' y='61198' w='40996' h='33854' id='20' name="Targeting mix" show-title="true" />
+          <zone x='878' y='95573' w='40996' h='3385' id='21' leg-item-layout='horz' name="Targeting mix" pane-specification-id='0' param="[federated.tmtm0000000000000000000000].[none:Offer:nk]" show-title='false' type-v2='color' />
+          <zone x='42753' y='20833' w='56369' h='78125' id='22' name="Review themes" show-title="true" />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='dashboard' name="Retention plan &amp; voice of customer">
+      <viewpoints>
+        <viewpoint name="KPI Targeted users">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="KPI Plan net">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="KPI Plan ROI">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="KPI AB sample">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Plan comparison">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Targeting mix">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Review themes">
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <device-preview>
+        <device name='iPad' type='Tablet' />
+      </device-preview>
+    </window>
+    <window class='dashboard' name="Churn risk &amp; drivers">
+      <viewpoints>
+        <viewpoint name="KPI ROC AUC">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="KPI Top decile capture">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="KPI Revenue at risk">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="KPI Calibration gap">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Risk deciles">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Model vs baselines">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Churn drivers">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Persona loss">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Retention by group">
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <device-preview>
+        <device name='iPad' type='Tablet' />
+      </device-preview>
+    </window>
+    <window class='dashboard' maximized='true' name="Subscriber health">
+      <viewpoints>
+        <viewpoint name="KPI Paying subscribers">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="KPI Monthly revenue">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="KPI Churn March">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="KPI MAPL share">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Subscribers by month">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Revenue by month">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Churn by month">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Cohort retention">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="Churn by segment">
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <device-preview>
+        <device name='iPad' type='Tablet' />
+      </device-preview>
+    </window>
+    <window class='worksheet' hidden='true' name="KPI Paying subscribers">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="KPI Monthly revenue">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="KPI Churn March">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="KPI MAPL share">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="KPI ROC AUC">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="KPI Top decile capture">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="KPI Revenue at risk">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="KPI Calibration gap">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="KPI Targeted users">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="KPI Plan net">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="KPI Plan ROI">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="KPI AB sample">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Subscribers by month">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Revenue by month">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Churn by month">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="MAPL by month">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Cohort retention">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Churn by segment">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Risk deciles">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Model vs baselines">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Churn drivers">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Persona loss">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Persona churn">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Retention by group">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Plan comparison">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Targeting mix">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='worksheet' hidden='true' name="Review themes">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+  </windows>
+</workbook>

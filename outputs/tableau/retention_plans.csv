@@ -1,0 +1,25 @@
+Plan,Basis,Offer Effect,Users,Cost Rs Lakh,Saves,Net Rs Lakh,ROI,Is Targeted
+EV-targeted persona plan,Revenue,5%,184319,5.0,1448.0,24.06,4.81,1
+EV best offer per user,Revenue,5%,239128,5.0,1694.0,29.0,5.8,1
+Blanket 30% off: everyone,Revenue,5%,970960,322.35,3493.0,-252.24,-0.78,0
+Blanket 30% off: same budget,Revenue,5%,15091,5.0,54.0,-3.92,-0.78,0
+EV-targeted persona plan,Revenue,15%,159096,5.0,3601.0,67.27,13.45,1
+EV best offer per user,Revenue,15%,193130,5.0,3298.0,61.2,12.24,1
+Blanket 30% off: everyone,Revenue,15%,970960,324.62,10480.0,-114.29,-0.35,0
+Blanket 30% off: same budget,Revenue,15%,14984,5.0,160.0,-1.78,-0.36,0
+EV-targeted persona plan,Revenue,25%,159371,5.0,4916.0,93.66,18.73,1
+EV best offer per user,Revenue,25%,200275,5.0,4102.0,77.32,15.46,1
+Blanket 30% off: everyone,Revenue,25%,970960,326.88,17466.0,23.66,0.07,0
+Blanket 30% off: same budget,Revenue,25%,14876,5.0,265.0,0.32,0.06,0
+EV-targeted persona plan,Margin,5%,159329,3.5,1210.0,3.78,1.08,1
+EV best offer per user,Margin,5%,260061,2.27,1576.0,7.22,3.18,1
+Blanket 30% off: everyone,Margin,5%,970960,322.35,3493.0,-301.32,-0.93,0
+Blanket 30% off: same budget,Margin,5%,15091,5.0,54.0,-4.68,-0.94,0
+EV-targeted persona plan,Margin,15%,159096,5.0,3601.0,16.68,3.34,1
+EV best offer per user,Margin,15%,232938,5.0,4450.0,21.79,4.36,1
+Blanket 30% off: everyone,Margin,15%,970960,324.62,10480.0,-261.53,-0.81,0
+Blanket 30% off: same budget,Margin,15%,14984,5.0,160.0,-4.03,-0.81,0
+EV-targeted persona plan,Margin,25%,159371,5.0,4917.0,24.6,4.92,1
+EV best offer per user,Margin,25%,208395,5.0,5622.0,28.84,5.77,1
+Blanket 30% off: everyone,Margin,25%,970960,326.88,17466.0,-221.74,-0.68,0
+Blanket 30% off: same budget,Margin,25%,14876,5.0,265.0,-3.4,-0.68,0

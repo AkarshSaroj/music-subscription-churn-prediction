@@ -1,0 +1,13 @@
+Driver,Family,Mean Abs SHAP
+Auto-renew on last payment,Auto-renew off,0.4302
+Payment method,Payment method,0.3064
+Days since last listened,Listening dropped,0.1521
+Days since first payment,New subscriber,0.1253
+List price (Rs),Price,0.1236
+Last action was a cancellation,Recently cancelled,0.0979
+Payments (all time),Thin payment history,0.0834
+Amount last paid (Rs),Price,0.0825
+Days to plan expiry,Plan timing,0.0715
+Days since registration,New subscriber,0.0708
+Share of payments on auto-renew,Auto-renew off,0.065
+Payments (6 months),Thin payment history,0.0631

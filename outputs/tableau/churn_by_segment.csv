@@ -1,0 +1,66 @@
+Segment Type,Segment,Users,Churn Rate,Lift,Revenue At Risk Rs
+Age,10-17,9693,0.2815,3.13,285530.0
+Age,18-24,104948,0.1839,2.05,2185050.0
+Age,25-34,177130,0.1107,1.23,2227848.0
+Age,35-44,66310,0.1055,1.17,788393.0
+Age,45+,28312,0.0934,1.04,297537.0
+Age,missing,584567,0.0617,0.69,3800510.0
+Auto renew,no history,2524,0.5468,6.08,0.0
+Auto renew,off,114274,0.4136,4.6,5467651.0
+Auto renew,on,854162,0.0453,0.5,4117219.0
+City,city 12,11383,0.1392,1.55,179900.0
+City,city 5,70706,0.132,1.47,1056351.0
+City,city 4,47227,0.129,1.43,698953.0
+City,city 6,26066,0.1288,1.43,385544.0
+City,city 15,43187,0.1282,1.43,636710.0
+City,city 9,9526,0.126,1.4,136989.0
+City,city 22,41991,0.1258,1.4,607615.0
+City,other,51134,0.1249,1.39,735399.0
+City,city 13,97136,0.123,1.37,1347863.0
+City,city 14,20013,0.1184,1.32,270140.0
+City,city 1,442598,0.0641,0.71,3028495.0
+City,not in members,109993,0.0535,0.59,500911.0
+Discounted,no history,2524,0.5468,6.08,0.0
+Discounted,yes,2855,0.2841,3.16,35445.0
+Discounted,no,965581,0.0882,0.98,9549424.0
+Gender,female,184344,0.1299,1.44,2732707.0
+Gender,male,204561,0.129,1.43,3017068.0
+Gender,missing,582055,0.0636,0.71,3835094.0
+Last tx cancelled,yes,12913,0.6383,7.1,856314.0
+Last tx cancelled,no history,2524,0.5468,6.08,0.0
+Last tx cancelled,no,955523,0.0813,0.9,8728556.0
+Payment method,no history,2524,0.5468,6.08,0.0
+Payment method,other,36352,0.4127,4.59,1510002.0
+Payment method,method 38,60847,0.3694,4.11,2565986.0
+Payment method,method 29,18171,0.2027,2.25,501936.0
+Payment method,method 36,71542,0.1433,1.59,1474832.0
+Payment method,method 30,16681,0.1266,1.41,175235.0
+Payment method,method 40,74199,0.0674,0.75,593244.0
+Payment method,method 39,66641,0.0626,0.7,497326.0
+Payment method,method 41,543947,0.0386,0.43,1995135.0
+Payment method,method 33,14164,0.0373,0.42,62839.0
+Payment method,method 37,37112,0.0319,0.36,141013.0
+Payment method,method 34,28780,0.0196,0.22,67320.0
+Plan length,1-29 days,2392,0.9135,10.16,228420.0
+Plan length,180+ days,17749,0.8637,9.6,1520777.0
+Plan length,32-179 days,5907,0.7169,7.97,447447.0
+Plan length,0 (unknown),6,0.6667,7.41,1788.0
+Plan length,no history,2524,0.5468,6.08,0.0
+Plan length,30-31 days,942382,0.0681,0.76,7386437.0
+Price paid,Rs 0 (free / no paid plan),4068,0.5649,6.28,0.0
+Price paid,Rs 100-118,51617,0.2966,3.3,1635208.0
+Price paid,Rs 120+,92677,0.1648,1.83,2160350.0
+Price paid,Rs 119 (standard),419570,0.0868,0.96,4339595.0
+Price paid,Rs 1-99,403028,0.0448,0.5,1449715.0
+Registered via,via 4,52744,0.231,2.57,1440631.0
+Registered via,via 3,106459,0.1723,1.92,2163921.0
+Registered via,via 9,235689,0.1268,1.41,3391987.0
+Registered via,via 13,3391,0.0988,1.1,20645.0
+Registered via,not in members,109993,0.0535,0.59,500911.0
+Registered via,via 7,462684,0.0447,0.5,2066775.0
+Tenure,never paid,4068,0.5649,6.28,0.0
+Tenure,0-2 months,56204,0.1416,1.57,984496.0
+Tenure,12-23 months,317683,0.0986,1.1,3312281.0
+Tenure,3-5 months,74277,0.0841,0.93,763134.0
+Tenure,24+ months,375042,0.0787,0.88,3358414.0
+Tenure,6-11 months,143686,0.0695,0.77,1166543.0

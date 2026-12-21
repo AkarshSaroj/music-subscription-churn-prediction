@@ -1,0 +1,19 @@
+Grouping,Group,Users,Retention 3 Months,Retention 12 Months,Median Months
+Age,10-17,20693,0.6769,0.3804,6.6
+Age,18-24,158958,0.7158,0.4374,8.2
+Age,25-34,161566,0.7753,0.5369,13.5
+Age,35-44,62562,0.7419,0.5401,13.5
+Age,45+,24317,0.7747,0.6137,15.0
+Age,missing,671906,0.7817,0.6276,20.6
+Auto-renew on first payment,auto-renew off,465423,0.6844,0.4372,7.3
+Auto-renew on first payment,auto-renew on,634579,0.8284,0.6816,inf
+Discount at start,no discount,1098560,0.7666,0.5753,15.0
+Discount at start,discount at start,1442,0.9064,0.7916,21.3
+Listening in first month,high engagement,290691,0.7829,0.5363,13.5
+Listening in first month,medium engagement,290690,0.7728,0.5472,13.6
+Listening in first month,no listening logs,227930,0.725,0.6091,20.7
+Listening in first month,low engagement,290691,0.7774,0.6174,19.3
+Payment method,method 38,229519,0.5967,0.3389,5.1
+Payment method,other common,314006,0.7648,0.5086,12.5
+Payment method,rare,46171,0.7825,0.5372,13.5
+Payment method,method 41,510306,0.8449,0.7299,inf

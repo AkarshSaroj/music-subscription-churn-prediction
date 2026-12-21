@@ -1,0 +1,6 @@
+Persona,Offer,Users,Cost Rs,Expected Saves,Actual Churn Rate
+"1-year-mark auto-renewers, barely listening",C: nudge,35386,17693.0,169.0,0.0871
+Auto-renewers on risky payment/price,C: nudge,96594,48297.0,414.0,0.0949
+Manual renewers (auto-renew off),A: 30% off next month,16698,223113.0,1432.0,0.7348
+"Manual renewers, irregular expiry dates",B: free month,4258,84324.0,626.0,0.9812
+Recent cancellers,B: free month,6160,126545.0,899.0,0.9628

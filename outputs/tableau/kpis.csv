@@ -1,0 +1,13 @@
+Metric,Value,Display,Caption
+Paying subscribers,1222591.0,1.22M,"Paying subscribers, Feb 2017 (1.00M in Jan 2016)"
+Monthly revenue,121599342.0,Rs 12.16 crore,"Revenue in Feb 2017 (ARPPU Rs 124, down from Rs 148)"
+Churn March,0.08994191315811156,9.0%,"Churn among 970,960 plans expiring in Mar 2017 (Feb: 6.4%)"
+MAPL share,0.58,58%,North Star: payers active 10+ days in Feb 2017
+ROC AUC,0.8701974892369037,0.870,Model ROC-AUC on March (out of time)
+Top decile capture,0.6052902782548952,60.5%,Churners caught in the riskiest 10% (rule: 46%)
+Revenue at risk,9584869.45663863,Rs 95.8 lakh,Monthly revenue of March churners
+Calibration gap,1.6,1.6 pts,Worst decile gap after recalibration (target 2 pts)
+Targeted users,159096.0,"159,096",Users targeted within the Rs 5 lakh budget
+Plan net,6727033.912076566,Rs 67.3 lakh,"Net value, one month (blanket 30% off loses Rs 1.14 crore)"
+Plan ROI,13.45481085468814,13.5x,Return on offer spend (3.3x on margin basis)
+AB sample,16978.0,"16,978","A/B users needed (80/20, 10% relative drop)"
