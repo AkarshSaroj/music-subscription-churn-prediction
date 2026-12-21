@@ -1,0 +1,82 @@
+{
+  "targeted_users": 159096,
+  "targeted_cost_inr": 499972.38792343374,
+  "base_churn_targeted": 0.21761703625483986,
+  "power": [
+    {
+      "split": "50/50",
+      "n_treatment": 5433,
+      "n_control": 5433,
+      "total": 10866,
+      "weeks_needed": 0.29674012154396157
+    },
+    {
+      "split": "80/20 (treatment/control)",
+      "n_treatment": 13582,
+      "n_control": 3396,
+      "total": 16978,
+      "weeks_needed": 0.46365643986649363
+    },
+    {
+      "split": "90/10",
+      "n_treatment": 27164,
+      "n_control": 3019,
+      "total": 30182,
+      "weeks_needed": 0.8242781154720425
+    }
+  ],
+  "comparison_base_revenue": [
+    {
+      "plan": "EV-targeted persona plan",
+      "users": 159096,
+      "cost_inr": 499972.38792343374,
+      "expected_saves": 3540.3886707291613,
+      "saves_on_actual_churners": 3600.9,
+      "value_inr": 7227006.3,
+      "net_inr": 6727033.912076566,
+      "roi": 13.45481085468814
+    },
+    {
+      "plan": "EV-targeted best offer per user",
+      "users": 193130,
+      "cost_inr": 499998.1326009886,
+      "expected_saves": 3235.1022041765627,
+      "saves_on_actual_churners": 3298.38,
+      "value_inr": 6619848.66,
+      "net_inr": 6119850.527399012,
+      "roi": 12.239746767780051
+    },
+    {
+      "plan": "Blanket 30% off to all expiring users",
+      "users": 970960,
+      "cost_inr": 32461720.730245642,
+      "expected_saves": 9442.57299149377,
+      "saves_on_actual_churners": 10479.599999999999,
+      "value_inr": 21032557.199999996,
+      "net_inr": -11429163.530245647,
+      "roi": -0.352081259808163
+    },
+    {
+      "plan": "Blanket 30% off, random users, same budget",
+      "users": 14984,
+      "cost_inr": 499976.6585390951,
+      "expected_saves": 149.42174795797305,
+      "saves_on_actual_churners": 160.32,
+      "value_inr": 321762.24,
+      "net_inr": -178214.4185390951,
+      "roi": -0.35644547699452217
+    }
+  ],
+  "simulated": {
+    "churn_t": 0.19482610984107532,
+    "churn_c": 0.22107977234852058,
+    "ci": [
+      -0.03133316010632421,
+      -0.021227040943274038
+    ],
+    "p": 1.2079145280172538e-25,
+    "arppu_change": -0.02686093911224574,
+    "srm_p": 0.9191239898798909,
+    "decision": "SHIP"
+  }
+}
