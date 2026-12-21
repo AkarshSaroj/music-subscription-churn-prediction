@@ -1,0 +1,33 @@
+{
+ "reviews": 51641,
+ "english_embedded": 24168,
+ "topics": 51,
+ "outlier_share": 0.18152101952995697,
+ "tagged": 2197,
+ "tag_sources": {
+  "gemini": 2197
+ },
+ "leaving_share": 0.11697769685935366,
+ "theme_share": {
+  "Bugs / performance": 0.2203,
+  "Catalogue / content": 0.1611,
+  "Price / value": 0.1589,
+  "Ads": 0.1402,
+  "Other": 0.0997,
+  "Payment & auto-renew": 0.0906,
+  "Recommendations": 0.0555,
+  "Downloads / offline": 0.0291,
+  "Login / account": 0.0223,
+  "Switching to competitor": 0.0223
+ },
+ "competitors": {
+  "spotify": 84,
+  "youtube": 22,
+  "jiosaavn": 15,
+  "youtube music": 14,
+  "airtel": 8,
+  "jio": 7,
+  "pandora": 5,
+  "apple music": 4
+ }
+}

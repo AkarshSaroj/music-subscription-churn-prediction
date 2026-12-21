@@ -1,0 +1,9 @@
+Review theme,Share of negative reviews,"Of these, say they are leaving",Matching churn-model driver,Persona it maps to,What to do
+Payment & auto-renew,0.09057806099226218,0.19095477386934673,"Auto-renew off (#1 SHAP driver), payment method (#2), last action was a cancellation",Manual renewers; auto-renewers on risky payment methods; recent cancellers,"Make auto-renew easy and trustworthy: clear reminders before charges, one-tap UPI autopay, instant fix when a payment fails"
+Price / value,0.15885298133818843,0.1174785100286533,List price and amount paid; discounts lower risk (step 5 Cox HR 0.76),Manual renewers (price-sensitive monthly payers),"Offer A (30% off for switching auto-renew on), annual-plan discounts"
+Ads,0.1401911697769686,0.14285714285714285,Not observable in KKBox data (paid users only),Free-tier users deciding whether to subscribe,Lead with 'no ads' in win-back messages
+Bugs / performance,0.22030040964952208,0.07851239669421488,"Listening dropped (days since last listened #3), active days","1-year-mark auto-renewers, barely listening",Monitor app crashes for at-risk users; engagement nudges
+Catalogue / content,0.16112881201638599,0.059322033898305086,"Unique songs, completion and skip rates",Disengaged listeners,Personalised playlists; highlight regional catalogue
+Downloads / offline,0.02913063268092854,0.109375,Not observable,Heavy mobile users,Fix download reliability before discounting
+Login / account,0.02230314064633591,0.10204081632653061,Not observable (no app events),All,Account recovery flows; check subscription linking
+Switching to competitor,0.02230314064633591,0.8571428571428571,Not observable,Recent cancellers,Exit survey and a free-month win-back (offer B)

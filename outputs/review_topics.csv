@@ -1,0 +1,52 @@
+topic,topic_label,reviews,avg_rating,share_1_2_star,top_app,top_app_share,keywords,share_of_reviews
+0,General review comments,2481,2.3760580411124548,0.6432889963724304,Gaana,0.5304312777106006,"hai, ka, hi, se, aap, gana",0.10265640516385303
+1,Great sound quality,1466,4.679399727148704,0.05184174624829468,Amazon Music,0.42837653478854026,"quality, music, love, sound, great, good",0.060658722277391594
+2,Love using Spotify,1344,3.1421130952380953,0.4263392857142857,Spotify,0.7358630952380952,"spotify, premium, better, love, ads, just",0.05561072492552135
+3,Best music app,1254,4.598883572567783,0.07256778309409888,Spotify,0.45534290271132377,"best, music app, best music, music, app music, best app",0.05188679245283019
+4,Good and nice app,1082,4.288354898336414,0.14325323475046212,Spotify,0.34288354898336415,"good, love, nice, good good, easy, easy use",0.044769943727242634
+5,Very good application,940,4.6797872340425535,0.06063829787234042,Spotify,0.37872340425531914,"good app, app good, nice app, nice, app, good",0.03889440582588547
+6,Worst music app,750,1.1653333333333333,0.9506666666666667,Wynk Music,0.6546666666666666,"worst, worst music, worst app, music app, app, search",0.031032770605759683
+7,Regional music and playlists,662,4.0120845921450154,0.23716012084592145,Gaana,0.9546827794561934,"gaana, feels, regional, makes, sound, music",0.027391592188017212
+8,App is slow and lags,596,2.5318791946308723,0.5805369127516778,Amazon Music,0.348993288590604,"slow, ui, work, crashes, update, working",0.02466070837471036
+9,Issues with playlist shuffle,536,2.201492537313433,0.6026119402985075,Amazon Music,0.4626865671641791,"playlist, shuffle, liked, songs, playlists, songs playlist",0.022178086726249588
+10,Unauthorized money deduction,514,1.1517509727626458,0.9591439688715954,Gaana,0.8482490272373541,"money, refund, fraud, payment, autopay, auto",0.02126779212181397
+11,Missing Hindi and regional songs,475,1.8694736842105264,0.7705263157894737,Wynk Music,0.7263157894736842,"hindi, songs, language, indian, available, movie",0.019654088050314465
+12,Too many ads,415,2.1927710843373496,0.6385542168674698,Spotify,0.5927710843373494,"ads, premium, ad, song, songs, listen",0.017171466401853692
+13,Annoying advertisements,414,2.6739130434782608,0.4855072463768116,Spotify,0.5772946859903382,"ads, ad, advertisement, annoying, premium, good",0.017130089374379345
+14,New songs not available,361,1.7479224376731302,0.7922437673130194,Wynk Music,0.6537396121883656,"available, songs, songs available, new, new songs, song available",0.014937106918238994
+15,Extremely poor app quality,352,1.1051136363636365,0.9744318181818182,Wynk Music,0.4460227272727273,"worst app, worst, app worst, seen, app seen, app",0.014564713670969877
+16,Love Amazon Music,340,4.205882352941177,0.16176470588235295,Amazon Music,0.9882352941176471,"amazon, amazon music, music, love, great, like",0.014068189341277723
+17,Only ads no music,283,2.0282685512367493,0.696113074204947,Spotify,0.4275618374558304,"ads, ad, song, listen, app, worst",0.011709698775239986
+18,Forced subscription charges,280,1.5214285714285714,0.8714285714285714,Gaana,0.5214285714285715,"subscription, cancel, charged, months, auto, month",0.011585567692816948
+19,Wynk app issues,269,1.5241635687732342,0.8736059479553904,Wynk Music,0.9888475836431226,"wynk, wynk music, music, app wynk, music app, songs",0.01113042039059914
+20,Issues with hello tunes,267,1.1610486891385767,0.9700374531835206,Wynk Music,0.9887640449438202,"hello, hello tunes, hellotunes, tunes, hello tune, hellotune",0.011047666335650446
+21,Forced to set hello tune,260,1.3384615384615384,0.9192307692307692,Wynk Music,0.9884615384615385,"hello, hello tune, hello tunes, tunes, tune, set",0.010758027143330023
+22,Airtel network integration issues,258,1.2906976744186047,0.9263565891472868,Wynk Music,0.9883720930232558,"airtel, wynk, hello, set, hello tune, tune",0.01067527308838133
+23,Caller tune not working,255,1.4862745098039216,0.8666666666666667,Wynk Music,0.8823529411764706,"caller, caller tune, tune, caller tunes, callertune, tunes",0.010551142005958292
+24,Bad and useless app,244,1.2254098360655739,0.9426229508196722,Gaana,0.5,"bad app, app bad, bad, useless app, app dont, useless",0.010095994703740483
+25,Songs stop playing randomly,241,2.033195020746888,0.6846473029045643,Amazon Music,0.5560165975103735,"stops, playing, play, keeps, slow, background",0.009971863621317445
+26,Paywall for full songs,235,1.676595744680851,0.8212765957446808,Gaana,0.4808510638297872,"subscription, free, pay, play, song, free music",0.009723601456471368
+27,General feedback and issues,222,2.2477477477477477,0.6621621621621622,Gaana,0.31981981981981983,"se, thank, rs, app, 599, wynk music",0.009185700099304866
+28,Amazon Prime membership bundled,218,2.1376146788990824,0.6513761467889908,Amazon Music,0.981651376146789,"prime, amazon, amazon prime, pay, membership, members",0.009020191989407482
+29,Forced paid subscription,213,1.3192488262910798,0.92018779342723,Gaana,0.596244131455399,"subscription, worst, listen, pay, money, app",0.00881330685203575
+30,JioSaavn service issues,195,2.8923076923076922,0.5025641025641026,JioSaavn,0.5692307692307692,"jio, jiosaavn, saavn, savan, saavan, better",0.008068520357497517
+31,Too many advertisements,174,2.281609195402299,0.6436781609195402,Gaana,0.4367816091954023,"ads, ad, advertisement, app, worst app, worst",0.007199602780536246
+32,Deserves zero star rating,154,2.0259740259740258,0.7012987012987013,Wynk Music,0.33116883116883117,"star, rating, stars, deserve, star rating, review",0.0063720622310493216
+33,Music and podcasts together,153,3.803921568627451,0.2549019607843137,Amazon Music,0.5228758169934641,"podcasts, podcast, great, music, listen, books",0.006330685203574975
+34,Refund and billing support,139,1.1007194244604317,0.9712230215827338,Gaana,0.9856115107913669,"gaana, refund, subscription, account, support, customer",0.005751406818934128
+35,Useless app experience,138,2.681159420289855,0.5652173913043478,Gaana,0.391304347826087,"aap, bed, bad, nice, use, good",0.0057100297914597815
+36,Hello tune promotion issues,137,1.3357664233576643,0.9197080291970803,Wynk Music,0.9854014598540146,"hellotune, hellotunes, set, pack, free, worst",0.005668652763985435
+37,Playback and error issues,127,1.5196850393700787,0.8582677165354331,Wynk Music,0.4409448818897638,"play, error, playing, play music, offline, downloaded",0.005254882489241973
+38,Premium features feedback,126,3.626984126984127,0.25396825396825395,Spotify,0.7698412698412699,"premium, premium good, worth, non, good, great",0.005213505461767627
+39,Device connectivity issues,125,2.832,0.496,Amazon Music,0.936,"devices, amazon, tv, doesnt, amazon music, google",0.00517212843429328
+40,Great curated playlists,124,4.67741935483871,0.06451612903225806,Gaana,0.4435483870967742,"playlists, playlist, love, sharing, lists, create",0.005130751406818934
+41,Excessive advertisements,114,2.3157894736842106,0.5877192982456141,Spotify,0.3333333333333333,"adds, add, cost, expensive, offer, disturbing",0.0047169811320754715
+42,Unable to login account,107,1.2523364485981308,0.9345794392523364,Wynk Music,0.3925233644859813,"login, account, delete account, delete, sign, number",0.004427341939755048
+43,Appreciation for JioSaavn,105,4.3238095238095235,0.12380952380952381,JioSaavn,0.9047619047619048,"jio, saavn, saavan, jiosaavn, savan, thank",0.004344587884806355
+44,Premium subscription limitations,103,2.029126213592233,0.7087378640776699,Spotify,0.8058252427184466,"premium, pay premium, song, play, need premium, buy premium",0.004261833829857663
+45,Airtel service complaints,97,1.4329896907216495,0.8762886597938144,Wynk Music,1.0,"airtel, services, bad, customer, users, worst",0.004013571665011585
+46,Bad user experience,96,2.6145833333333335,0.59375,Gaana,0.3541666666666667,"experience, bad experience, experience bad, worst experience, worst, bad",0.003972194637537239
+47,Good song collection,91,2.923076923076923,0.5054945054945055,Gaana,0.32967032967032966,"aap, best, song, bad, good, best song",0.003765309500165508
+48,Premium version required,84,3.130952380952381,0.38095238095238093,Spotify,0.75,"premium, app premium, premium good, good app, app, good",0.003475670307845084
+49,No zero star option,83,2.602409638554217,0.5542168674698795,Spotify,0.2891566265060241,"star, stars, zero, rating, rate, option",0.003434293280370738
+50,Offline playback issues,82,2.658536585365854,0.524390243902439,Spotify,0.3048780487804878,"offline, service, customer, wifi, bad service, help",0.003392916252896392

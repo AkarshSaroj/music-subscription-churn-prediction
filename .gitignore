@@ -8,3 +8,4 @@ __pycache__/
 .DS_Store
 app/data/
 outputs/llm_cache/copilot*
+hyperd*.log
