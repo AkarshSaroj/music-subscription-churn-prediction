@@ -2,7 +2,7 @@
 
 **This project combines a churn model, SHAP reason codes and expected-value targeting. In a March 2017 backtest, a Rs 5 lakh monthly retention budget protects about Rs 67 lakh of revenue a month. The app ("Tarang Music") is fictional; the data is the real KKBox churn dataset.**
 
-- **Live dashboard:** Tableau Public link to be added after publishing. The workbook is [`outputs/tableau/Tarang_dashboards.twbx`](outputs/tableau/Tarang_dashboards.twbx); publishing steps are in [`docs/tableau_publish.md`](docs/tableau_publish.md).
+- **Live dashboard:** [Tableau Public: Subscriber health, Churn risk & drivers, Retention plan & voice of customer](https://public.tableau.com/app/profile/akarsh.saroj/viz/Tarang_dashboards/Subscriberhealth). The workbook is [`outputs/tableau/Tarang_dashboards.twbx`](outputs/tableau/Tarang_dashboards.twbx); rebuild steps are in [`docs/tableau_publish.md`](docs/tableau_publish.md).
 - **Leadership deck:** [`docs/Tarang_Music_churn_deck.pptx`](docs/Tarang_Music_churn_deck.pptx), 12 slides with speaker notes.
 - **Code:** [github.com/AkarshSaroj/music-subscription-churn-prediction](https://github.com/AkarshSaroj/music-subscription-churn-prediction)
 

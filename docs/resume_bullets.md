@@ -69,6 +69,8 @@ Streamlit, Tableau, dashboarding, KPI design, CRM, expected value, ROI, stakehol
 > The biggest lesson: the model's probabilities were off when churn jumped from 6.4% to 9%. The ranking held up;
 > the level did not. Checking calibration, not just AUC, changed how much I trusted the rupee numbers.
 >
+> Dashboard: https://public.tableau.com/app/profile/akarsh.saroj/viz/Tarang_dashboards/Subscriberhealth
+>
 > Code: https://github.com/AkarshSaroj/music-subscription-churn-prediction
 >
 > #ProductAnalytics #ChurnPrediction #DataAnalytics #MachineLearning #GenAI #Tableau #SQL #Python
