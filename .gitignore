@@ -9,3 +9,4 @@ __pycache__/
 app/data/
 outputs/llm_cache/copilot*
 hyperd*.log
+.~*.twbr
